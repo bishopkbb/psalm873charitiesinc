@@ -5,7 +5,7 @@
 ```
 📦 Version: 1.12.0
 🎨 Theme: CleenHearts (Customized)
-🌐 Domain: psalm873charities.org
+🌐 Domain: psalm873charitiesinc.org
 📅 Last Updated: 2024
 ```
 
@@ -1482,8 +1482,8 @@ Third-Party Licenses:
 
 ### Internal Team
 ```yaml
-Technical Lead: [Name] <tech-lead@psalm873charities.org>
-DevOps: [Name] <devops@psalm873charities.org>
+Technical Lead: [Name] <Ajibade Tosin Francis>
+DevOps: [Name] <ajibade_tosin@yahoo.com>
 Content Manager: [Name] <content@psalm873charities.org>
 ```
 
@@ -1501,8 +1501,8 @@ Auto-Renewal: ✅
 ### Emergency Contacts
 ```yaml
 Critical Bug / Downtime:
-  - Primary: [Name] +1-XXX-XXX-XXXX
-  - Secondary: [Name] +1-XXX-XXX-XXXX
+  - Primary: [Name] +234-816-896-7327 
+  - Secondary: [Name] +234-815-251-9433
   - Escalation: CTO <cto@psalm873charities.org>
 
 Security Incident:
