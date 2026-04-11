@@ -1,0 +1,2377 @@
+/*
+ * psalm873-brand.css
+ * Brand Override Stylesheet — Psalm 873 Charities Inc.
+ * Version 1.13
+ *
+ * IMPORTANT: This file replaces ALL previous versions.
+ * Only load this one file in your HTML <head>.
+ *
+ * ─── v1.13 Targeted Fix ───────────────────────────────────────────────────────
+ *
+ *  §4   TOPBAR OVERFLOW FIX: Topbar now auto-sizes to its content height.
+ *       body padding-top uses a CSS custom property that is set generously
+ *       so the main-header never slides under the topbar regardless of how
+ *       large the brand name text is set. The topbar inner row is flex with
+ *       vertical padding instead of a rigid fixed height, so content is
+ *       always vertically centred and the bar simply grows if needed.
+ *       The main-header position is pushed down via --p873-topbar-h which
+ *       is set to a value that safely clears any realistic topbar content.
+ *
+ * ─── v1.12 Targeted Fixes ─────────────────────────────────────────────────────
+ *
+ *  §48  STORY SECTION: Navy blue background restored. All text colours adjusted
+ *       to be legible on dark background (white body, gold accents).
+ *
+ *  §50  JOIN-ONE CTA BOX: "Apply Now" pill card — flex column, constrained
+ *       width, overflow hidden so button never spills outside the white card.
+ *
+ *  §49  PROGRAMMES WHITE CONTAINER (join-one): Button rows stack as column,
+ *       full-width buttons, container auto-heights — Discipleship always visible.
+ *
+ *  §46  VOLUNTEER FORM: Navy background, white inputs, vertically centred
+ *       placeholders. Targets exact selectors from volunteer.php.
+ *
+ *  §46b CONTACT FORM: Navy background, white inputs, vertically centred
+ *       placeholders. contact-one__form__inner column stretches to match
+ *       the info column height via align-items:stretch on parent row.
+ *
+ * Palette:
+ *   Midnight Navy  #0C2244
+ *   Royal Navy     #1A4A8A
+ *   Antique Gold   #B8960C
+ *   Bright Gold    #D4A830
+ *   Glory Cream    #FFE9A0
+ *   Steel Blue     #4A6A9A
+ */
+
+
+/* ─────────────────────────────────────────────────────────────────
+   1. CSS CUSTOM PROPERTIES
+──────────────────────────────────────────────────────────────────── */
+:root {
+  --p873-navy:        #0C2244;
+  --p873-navy-rgb:    12, 34, 68;
+  --p873-royal:       #1A4A8A;
+  --p873-royal-rgb:   26, 74, 138;
+  --p873-gold:        #B8960C;
+  --p873-gold-rgb:    184, 150, 12;
+  --p873-gold-bright: #D4A830;
+  --p873-cream:       #FFE9A0;
+  --p873-steel:       #4A6A9A;
+
+  --p873-cta-pullup:  80px;
+
+  /*
+   * --p873-topbar-h: the body padding-top that clears the fixed topbar.
+   * This MUST be >= the actual rendered height of .topbar-one.
+   * We set it generously (auto-fit via padding on the bar itself, see §4).
+   * Default: 56px — comfortably clears a single-row topbar at any font size
+   * up to ~22px. Increase this value only if you make the topbar taller.
+   */
+  --p873-topbar-h: 56px;
+
+  --cleenhearts-base:          var(--p873-navy);
+  --cleenhearts-base-rgb:      var(--p873-navy-rgb);
+  --cleenhearts-secondary:     var(--p873-gold-bright);
+  --cleenhearts-secondary-rgb: 184, 150, 12;
+  --cleenhearts-orange:        var(--p873-gold);
+  --cleenhearts-orange-rgb:    var(--p873-gold-rgb);
+  --cleenhearts-purple:        var(--p873-gold);
+  --cleenhearts-purple-rgb:    var(--p873-gold-rgb);
+  --cleenhearts-dark:          #06152E;
+  --cleenhearts-dark-rgb:      6, 21, 46;
+  --cleenhearts-dark2:         #04101F;
+  --cleenhearts-dark2-rgb:     4, 16, 31;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   2. PRELOADER
+──────────────────────────────────────────────────────────────────── */
+.preloader { background-color: var(--p873-navy); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   3. GLOBAL LINKS & HEADINGS
+──────────────────────────────────────────────────────────────────── */
+a { color: var(--p873-navy); }
+h1, h2, h3, h4, h5, h6 { color: var(--p873-navy); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   4. TOPBAR + MAIN HEADER — Fixed topbar, auto-offset (v1.15)
+   ──────────────────────────────────────────────────────────────────
+   ARCHITECTURE:
+   • .topbar-one → position:fixed; top:0; z-index:1001
+     Pinned to the top of the viewport permanently.
+
+   • --p873-topbar-h is written to :root by a tiny ResizeObserver
+     script in header.php (see the <script> block there). It always
+     equals the topbar's exact rendered height in pixels. Add it to
+     header.php just before </head> or just after the topbar markup.
+
+   • body { padding-top: var(--p873-topbar-h) }
+     Pushes all page content below the fixed topbar. Because the
+     variable is set by ResizeObserver it updates on every resize
+     and font change — no manual pixel maintenance ever needed.
+
+   • .main-header → position:sticky; top:0; z-index:999
+     Sits immediately below the topbar in the padding-top space,
+     then sticks at top:0 during scroll. It never overlaps the
+     topbar because by the time it reaches top:0 the topbar is
+     already there as a separate fixed layer above it (z-index:1001
+     vs 999).
+
+   • .sticky-header--cloned → hidden permanently.
+     The Cleenhearts JS clone positions itself at top:0 via inline
+     style which would land behind the fixed topbar. We don't need
+     it — our main-header is already sticky.
+
+   CHANGE ANYTHING ON THE TOPBAR:
+   Increase font size, add a second line, change padding freely.
+   The ResizeObserver script will update --p873-topbar-h on the
+   next animation frame and the layout self-corrects automatically.
+──────────────────────────────────────────────────────────────────── */
+
+/* Fallback: 56px covers most single-row topbars before JS runs */
+:root { --p873-topbar-h: 56px; }
+
+/* Push ALL page content below the fixed topbar */
+body {
+  padding-top: var(--p873-topbar-h) !important;
+}
+
+/* ── TOPBAR: fixed, full-width, content-driven height ── */
+.topbar-one,
+.topbar-four {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 1001 !important;
+  background-color: var(--p873-navy) !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  /* Padding = vertical breathing room. Height is content-driven. */
+  padding-top: 9px !important;
+  padding-bottom: 9px !important;
+  box-sizing: border-box !important;
+}
+
+/* Inner container: flex row, vertically centred, auto height */
+.topbar-one .container,
+.topbar-one .container-fluid,
+.topbar-four .container,
+.topbar-four .container-fluid {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.topbar-one__inner,
+.topbar-one .topbar-one__inner,
+.topbar-four .topbar-one__inner {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  gap: 0 !important;
+}
+
+/* ── MAIN HEADER: sticky, sits flush below fixed topbar ── */
+.main-header,
+.main-header-four {
+  position: sticky !important;
+  /* top:0 means it sticks at the viewport top when scrolled.
+     It starts life BELOW the topbar (thanks to body padding-top)
+     so there is never a gap or overlap. */
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 999 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* Suppress the Cleenhearts JS-cloned fixed header — not needed */
+.sticky-header--cloned {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Colour tokens */
+.topbar-one__info__icon           { color: var(--p873-gold-bright); }
+.topbar-one__info__item a:hover   { color: var(--p873-gold-bright); }
+.topbar-one__social a             { color: #ffffff; }
+.topbar-one__social a:hover       { color: var(--p873-gold-bright); }
+.topbar-one__social a + a::after  { background-color: rgba(255,255,255,0.2); }
+.topbar-four .topbar-one__info__icon         { color: var(--p873-gold-bright); }
+.topbar-four .topbar-one__info__item a:hover { color: var(--p873-gold-bright); }
+.topbar-four .topbar-one__social a:hover     { color: var(--p873-gold-bright); }
+
+/* Mobile: smaller topbar padding, hide contact info */
+@media (max-width: 991px) {
+  .topbar-one,
+  .topbar-four {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .topbar-one,
+  .topbar-four {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+  }
+  .topbar-one__info { display: none !important; }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   5. MAIN HEADER — colours & nav (layout handled in §4)
+──────────────────────────────────────────────────────────────────── */
+
+/* §4 sets position:sticky and background-color on .main-header.
+   Here we only set colours, hover states, and inner layout. */
+
+/* Main header inner: flex row, items vertically centred */
+.main-header__inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  flex-wrap: nowrap !important;
+  gap: 0 !important;
+}
+
+/* Logo — never shrinks, maintains aspect ratio */
+.main-header__logo {
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.main-header__logo img {
+  height: auto !important;
+  max-height: 70px !important;
+  width: auto !important;
+  display: block !important;
+}
+
+/* Right side fills remaining space */
+.main-header__right {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 auto !important;
+  justify-content: flex-end !important;
+  gap: 16px !important;
+  min-width: 0 !important;
+}
+
+.main-menu .main-menu__list > li > a,
+.main-menu-two .main-menu__list > li > a {
+  color: rgba(var(--p873-navy-rgb), 0.85);
+}
+
+.main-menu .main-menu__list > li.current > a,
+.main-menu .main-menu__list > li:hover > a,
+.main-menu-two .main-menu__list > li.current > a,
+.main-menu-two .main-menu__list > li:hover > a,
+.main-menu--four .main-menu__list > li.current > a,
+.main-menu--four .main-menu__list > li:hover > a,
+.main-menu-two--four .main-menu__list > li.current > a,
+.main-menu-two--four .main-menu__list > li:hover > a {
+  color: var(--p873-gold-bright);
+  text-shadow: 0 0 0.5px currentColor;
+}
+
+.main-menu .main-menu__list li ul li.current > a,
+.main-menu .main-menu__list li ul li:hover > a,
+.main-menu-two .main-menu__list li ul li.current > a,
+.main-menu-two .main-menu__list li ul li:hover > a,
+.main-menu--four .main-menu__list li ul li.current > a,
+.main-menu--four .main-menu__list li ul li:hover > a,
+.main-menu-two--four .main-menu__list li ul li.current > a,
+.main-menu-two--four .main-menu__list li ul li:hover > a {
+  background-color: var(--p873-gold-bright);
+  color: var(--p873-navy);
+}
+
+.main-header__cart__link         { color: #ffffff; }
+.main-header__cart__link:hover   { color: var(--p873-gold-bright); }
+.main-header__cart__quantity     { background-color: rgba(255,255,255,0.15); color: #ffffff; }
+
+.main-header__btn,
+.main-header-four .main-header__btn { background-color: var(--p873-navy); color: #ffffff; border-radius: 20px; }
+.main-header-four .main-header__btn:hover { color: var(--p873-navy); background-color: var(--p873-gold-bright); }
+.main-header-four .main-header__search       { color: #ffffff; }
+.main-header-four .main-header__search:hover { color: var(--p873-gold-bright); }
+.mobile-nav__btn span    { background-color: #ffffff; }
+.main-header__sidebar-btn       { color: var(--p873-gold-bright); }
+.main-header__sidebar-btn:hover { color: #ffffff; }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   5a. HERO CTA BUTTONS
+──────────────────────────────────────────────────────────────────── */
+.main-slider-four__content__inner .hero-cta {
+  display: flex !important; flex-direction: row !important; align-items: center !important;
+  justify-content: flex-start !important; flex-wrap: nowrap !important;
+  gap: 16px !important; margin-top: 34px !important;
+}
+
+.main-slider-four__content__inner .hero-cta .hero-cta__btn,
+.main-slider-four__content__inner .hero-cta .main-header__btn {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  flex-direction: row !important; flex-shrink: 0 !important; width: auto !important;
+  min-width: 220px !important; height: 68px !important; padding: 0 36px !important; gap: 12px !important;
+  box-sizing: border-box !important; font-family: Georgia,'Times New Roman',Times,serif !important;
+  font-size: 15px !important; font-weight: 700 !important; line-height: 1 !important;
+  letter-spacing: 0.6px !important; text-transform: uppercase !important; text-decoration: none !important;
+  white-space: nowrap !important; border-radius: 20px !important; border: 2px solid transparent !important;
+  background-color: var(--p873-navy) !important; color: #ffffff !important;
+  box-shadow: 0 4px 18px rgba(var(--p873-navy-rgb),0.28) !important;
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease,
+              transform 0.3s ease, box-shadow 0.3s ease !important;
+  transform: translateY(0) !important;
+}
+
+.main-slider-four__content__inner .hero-cta .hero-cta__btn .main-header__btn__icon svg,
+.main-slider-four__content__inner .hero-cta .main-header__btn .main-header__btn__icon svg {
+  width: 20px !important; height: 20px !important; color: inherit !important;
+  stroke: currentColor !important; flex-shrink: 0 !important;
+  transition: color 0.4s ease, stroke 0.4s ease !important;
+}
+
+.main-slider-four__content__inner .hero-cta .hero-cta__btn:hover,
+.main-slider-four__content__inner .hero-cta .main-header__btn:hover {
+  background-color: var(--p873-gold-bright) !important; color: var(--p873-navy) !important;
+  border-color: var(--p873-gold-bright) !important; transform: translateY(-3px) !important;
+  box-shadow: 0 8px 28px rgba(var(--p873-gold-rgb),0.38) !important;
+}
+
+.main-slider-four__content__inner .hero-cta .hero-cta__btn:hover .main-header__btn__icon svg,
+.main-slider-four__content__inner .hero-cta .main-header__btn:hover .main-header__btn__icon svg {
+  color: var(--p873-navy) !important; stroke: var(--p873-navy) !important;
+}
+
+@media (max-width: 991px) {
+  .main-slider-four__content__inner .hero-cta { gap: 14px !important; }
+  .main-slider-four__content__inner .hero-cta .hero-cta__btn,
+  .main-slider-four__content__inner .hero-cta .main-header__btn {
+    height: 62px !important; min-width: 200px !important; padding: 0 30px !important; font-size: 14px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .main-slider-four__content__inner .hero-cta {
+    justify-content: center !important; width: 100% !important; gap: 12px !important;
+  }
+  .main-slider-four__content__inner .hero-cta .hero-cta__btn,
+  .main-slider-four__content__inner .hero-cta .main-header__btn {
+    flex: 1 1 auto !important; min-width: 0 !important; height: 58px !important;
+    padding: 0 22px !important; font-size: 13px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-slider-four__content__inner .hero-cta {
+    flex-direction: column !important; align-items: stretch !important; gap: 10px !important;
+  }
+  .main-slider-four__content__inner .hero-cta .hero-cta__btn,
+  .main-slider-four__content__inner .hero-cta .main-header__btn {
+    width: 100% !important; flex: none !important; height: 56px !important;
+    padding: 0 20px !important; font-size: 13px !important; justify-content: center !important;
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   6. MOBILE NAV
+──────────────────────────────────────────────────────────────────── */
+.mobile-nav__content { background-color: var(--p873-navy); }
+.mobile-nav__content .main-menu__list li a button { background-color: var(--p873-gold-bright); color: var(--p873-navy); }
+.mobile-nav__content .main-menu__list li a button.expanded { background-color: var(--p873-gold); color: #ffffff; }
+.mobile-nav__close:hover, .mobile-nav__social a:hover { color: var(--p873-gold-bright); }
+.mobile-nav__contact li > i { background-color: var(--p873-gold-bright); color: var(--p873-navy); }
+.mobile-nav__logo .logo__name, .mobile-nav__logo .logo-name,
+.mobile-nav__logo p, .mobile-nav__logo span { color: #ffffff !important; }
+.mobile-nav__logo .logo__tagline, .mobile-nav__logo .logo-tagline { color: rgba(255,255,255,0.75) !important; }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   7. FOOTER
+──────────────────────────────────────────────────────────────────── */
+.footer-two, .footer-four { background-color: var(--p873-navy); }
+
+.main-footer { padding-top: 140px; margin-top: 0; }
+
+.footer-two .footer-widget__title,
+.footer-four .footer-widget__title { color: #ffffff; }
+
+.footer-two .footer-widget__info li a:hover,
+.footer-two .footer-widget__links li a:hover,
+.footer-four .footer-widget__links li a:hover { color: var(--p873-gold-bright); }
+
+.footer-four .footer-widget__info li,
+.footer-four .footer-widget__info li a,
+.footer-four .footer-widget__links li a,
+.footer-four .footer-widget__text { color: rgba(255,255,255,0.90) !important; }
+
+.footer-four .footer-widget__info li a:hover,
+.footer-four .footer-widget__links li a:hover { color: var(--p873-gold-bright) !important; }
+
+.footer-four .footer-widget__info__icon { color: var(--p873-gold-bright); }
+.main-footer__bottom    { background-color: var(--p873-gold-bright); }
+.main-footer__copyright { color: var(--p873-navy); }
+
+.footer-four__social a { color: #ffffff; border-color: rgba(255,255,255,0.25); }
+.footer-four__social a:hover { color: var(--p873-gold-bright); }
+.footer-four .footer-widget .cleenhearts-btn-two { color: var(--p873-gold-bright); border-color: rgba(255,255,255,0.2); }
+.footer-four .footer-widget .cleenhearts-btn-two:hover { border-color: var(--p873-gold-bright); }
+.footer-four__info__icon span   { color: var(--p873-gold-bright); }
+.footer-four__info__icon::after { background-color: var(--p873-gold-bright); }
+.footer-four__copyright         { color: rgba(255,255,255,0.7); }
+
+.footer-widget__title::before, .footer-widget__title::after { background-color: var(--p873-gold-bright); }
+.footer-widget__info li span, .footer-widget__links li span { color: var(--p873-gold-bright); }
+.footer-widget__map              { color: var(--p873-gold-bright); }
+.footer-widget__map:hover        { color: #ffffff; }
+.footer-widget__subscribe button[type=submit]       { color: var(--p873-gold-bright); }
+.footer-widget__subscribe button[type=submit]:hover { color: var(--p873-navy); }
+.footer-widget__subscribe__checkbox input:checked + label::after { background-color: var(--p873-gold-bright); }
+
+/* Footer logo white pill card */
+.footer-four__logo, .footer-four .footer-logo,
+.footer-four .site-logo, .footer-four .footer-widget__logo {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 28px 30px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  display: inline-block;
+}
+
+.footer-four__logo p, .footer-four__logo span, .footer-four__logo h1,
+.footer-four__logo h2, .footer-four__logo h3, .footer-four__logo a,
+.footer-four .footer-logo p, .footer-four .footer-logo span, .footer-four .footer-logo a,
+.footer-four .site-logo p, .footer-four .site-logo span,
+.footer-four .footer-widget__logo p, .footer-four .footer-widget__logo span { color: var(--p873-navy) !important; }
+
+.footer-four__logo .logo__name, .footer-four__logo .logo-name,
+.footer-four__logo .brand-name, .footer-four .logo__name,
+.footer-four .logo-name { color: var(--p873-navy) !important; letter-spacing: 0.15em; }
+
+.footer-four__logo .logo__tagline, .footer-four__logo .logo-tagline,
+.footer-four__logo .logo__subtitle, .footer-four .logo__tagline,
+.footer-four .logo-tagline { color: rgba(12,34,68,0.65) !important; font-size: 11px; line-height: 1.5; }
+
+.footer-four__info__text, .footer-four__info__item p,
+.footer-four__info__item a, .footer-four__info__item span:not([class*="icon"]),
+.footer-four__contact__text, .footer-four__contact__item p,
+.footer-four__contact__item a, .footer-four__contact__item span:not([class*="icon"]),
+.footer-four__info-inner p, .footer-four__info-inner a,
+.footer-four__info-inner span:not([class*="icon"]),
+.footer-four .footer-four__info p, .footer-four .footer-four__contact p {
+  color: var(--p873-navy) !important; font-weight: 500; font-size: 15px; line-height: 1.6;
+}
+
+.footer-four__info__item a:hover,
+.footer-four__contact__item a:hover { color: var(--p873-gold) !important; }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   8. SECTION TITLE
+──────────────────────────────────────────────────────────────────── */
+.sec-title__title   { color: var(--p873-navy); }
+.sec-title__tagline { color: var(--p873-gold); }
+.sec-title__tagline::before { background-color: var(--p873-gold); }
+.sec-title__tagline::after  { border-color: var(--p873-gold); }
+.sec-title--two .sec-title__tagline { color: var(--p873-gold); }
+.sec-title--two .sec-title__title   { color: var(--p873-navy); font-family: Georgia,'Times New Roman',Times,serif; }
+.sec-title--two .sec-title__top img, .sec-title__top img {
+  filter: sepia(1) saturate(3) hue-rotate(10deg) brightness(0.85);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   9. BUTTONS
+──────────────────────────────────────────────────────────────────── */
+.cleenhearts-btn                         { background-color: var(--p873-gold-bright); }
+.cleenhearts-btn__icon-box               { background-color: var(--p873-navy); }
+.cleenhearts-btn__icon-box__inner span   { color: #ffffff; }
+.cleenhearts-btn:hover .cleenhearts-btn__icon-box { background-color: var(--p873-navy); }
+.cleenhearts-btn:hover .cleenhearts-btn__text     { color: #ffffff; }
+.cleenhearts-btn-two       { color: var(--p873-gold); border-color: var(--p873-gold); }
+.cleenhearts-btn-two:hover { color: var(--p873-navy); background-color: var(--p873-gold-bright); border-color: var(--p873-gold-bright); }
+.cleenhearts-btn--white .cleenhearts-btn__icon-box             { background-color: var(--p873-gold-bright); }
+.cleenhearts-btn--white .cleenhearts-btn__icon-box__inner span { color: var(--p873-navy); }
+.cleenhearts-btn--white:hover .cleenhearts-btn__text           { color: var(--p873-navy); }
+.cleenhearts-btn--border .cleenhearts-btn__icon-box            { background-color: var(--p873-gold-bright); }
+.cleenhearts-btn--border .cleenhearts-btn__icon-box__inner span { color: var(--p873-navy); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   10. HERO SLIDER
+──────────────────────────────────────────────────────────────────── */
+.main-slider-four__sub-title { color: var(--p873-gold-bright); font-family: Georgia,serif; }
+.main-slider-four__title     { color: var(--p873-navy); font-family: Georgia,serif; }
+.main-slider-four__text      { font-size: 20px !important; }
+.main-slider-four__btn            { background-color: rgba(12,34,68,0.08); }
+.main-slider-four__btn span       { color: var(--p873-gold); }
+.main-slider-four__btn:hover      { background-color: var(--p873-gold-bright); }
+.main-slider-four__btn:hover span { color: #ffffff; }
+.main-slider-four .circle-text__curved-circle__item span { color: var(--p873-steel); }
+.main-slider-four__content { border-bottom-color: rgba(12,34,68,0.15); }
+
+@media (max-width: 767px) {
+  .main-slider-four__text      { font-size: 16px !important; }
+  .main-slider-four__title     { font-size: clamp(1.6rem,5vw,2.8rem); }
+  .main-slider-four__sub-title { font-size: clamp(0.9rem,3vw,1.1rem); }
+  .sec-title__title            { font-size: clamp(1.4rem,5vw,2.2rem); }
+}
+
+.main-slider-four .circle-text__logo {
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  width: 72px !important; height: 72px !important; border-radius: 50% !important;
+  background-color: #ffffff !important; border: 3px solid var(--p873-navy) !important;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease !important;
+  box-shadow: 0 4px 20px rgba(var(--p873-navy-rgb),0.18) !important;
+}
+.main-slider-four .circle-text__logo svg {
+  width: 32px !important; height: 32px !important;
+  color: var(--p873-navy) !important; fill: var(--p873-navy) !important;
+  transition: color 0.35s ease, fill 0.35s ease !important; transform: translateX(2px);
+}
+.main-slider-four .circle-text:hover .circle-text__logo {
+  background-color: var(--p873-gold-bright) !important;
+  border-color: var(--p873-gold-bright) !important;
+  box-shadow: 0 8px 28px rgba(var(--p873-gold-rgb),0.4) !important;
+}
+.main-slider-four .circle-text:hover .circle-text__logo svg { color: #ffffff !important; fill: #ffffff !important; }
+.main-slider-four .circle-text { border-color: transparent; }
+
+@media (max-width: 480px) {
+  .main-slider-four .circle-text__logo     { width: 58px !important; height: 58px !important; }
+  .main-slider-four .circle-text__logo svg { width: 24px !important; height: 24px !important; }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   11. SERVICE TWO — CORE PILLARS STRIP
+──────────────────────────────────────────────────────────────────── */
+.service-two__inner { background-color: var(--p873-navy); }
+.service-two__bg    { filter: sepia(1) saturate(4) hue-rotate(15deg) brightness(0.5) opacity(0.3); }
+.service-two__icon {
+  background-color: rgba(255,255,255,0.1);
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+.service-two__icon svg {
+  width: 38px !important; height: 38px !important;
+  color: var(--p873-gold-bright) !important; stroke: var(--p873-gold-bright) !important; fill: none !important;
+  transition: color 0.35s ease, stroke 0.35s ease !important;
+}
+.service-two__item:hover .service-two__icon     { background-color: var(--p873-gold-bright) !important; }
+.service-two__item:hover .service-two__icon svg { color: var(--p873-navy) !important; stroke: var(--p873-navy) !important; }
+.service-two__title         { color: #ffffff; font-family: Georgia,serif; }
+.service-two__title a       { color: #ffffff; }
+.service-two__title:hover, .service-two__title a:hover { color: var(--p873-gold-bright); }
+.service-two__text          { color: rgba(255,255,255,0.75); }
+.service-two__btn {
+  background-color: rgba(255,255,255,0.1);
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+.service-two__btn svg {
+  width: 18px !important; height: 18px !important;
+  color: var(--p873-gold-bright) !important; stroke: var(--p873-gold-bright) !important; fill: none !important;
+  transition: color 0.35s ease, stroke 0.35s ease !important;
+}
+.service-two__btn:hover     { background-color: var(--p873-gold-bright); }
+.service-two__btn:hover svg { color: var(--p873-navy) !important; stroke: var(--p873-navy) !important; }
+
+@media (max-width: 991px) { .service-two__icon svg { width: 32px !important; height: 32px !important; } }
+@media (max-width: 767px) { .service-two__icon svg { width: 28px !important; height: 28px !important; } }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   12. ABOUT FOUR — WHO WE ARE
+──────────────────────────────────────────────────────────────────── */
+.about-four           { background-color: #f5f0e8; }
+.about-four__inner-bg { background-color: var(--p873-navy); }
+.about-four__experience {
+  background-color: #ffffff;
+  clip-path: polygon(20% 0%, 80% 0%, 100% 15%, 100% 80%, 100% 100%, 16% 100%, 0 86%, 0 0);
+}
+.about-four__experience__year { color: var(--p873-gold); font-family: Georgia,serif; }
+.about-four__experience__text { color: var(--p873-navy); font-family: Georgia,serif; }
+.about-four .sec-title__title { color: var(--p873-navy); font-family: Georgia,serif; }
+.about-four__text             { color: #444; }
+.about-four__list li { color: var(--p873-navy); display: flex; align-items: center; gap: 10px; }
+.about-four__list li span { color: var(--p873-gold); }
+.about-four__list li .about-four__list-icon {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  flex-shrink: 0 !important; width: 26px !important; height: 26px !important; border-radius: 50% !important;
+  background-color: rgba(var(--p873-gold-rgb),0.12) !important;
+}
+.about-four__list li .about-four__list-icon svg {
+  width: 14px !important; height: 14px !important;
+  color: var(--p873-gold) !important; stroke: var(--p873-gold) !important; fill: none !important;
+  transition: color 0.3s ease, stroke 0.3s ease !important;
+}
+.about-four__list li:hover .about-four__list-icon     { background-color: var(--p873-gold-bright) !important; }
+.about-four__list li:hover .about-four__list-icon svg { color: #ffffff !important; stroke: #ffffff !important; }
+.about-four .cleenhearts-btn-two       { color: var(--p873-gold); border-color: var(--p873-gold); }
+.about-four .cleenhearts-btn-two:hover { color: var(--p873-navy); background-color: var(--p873-gold-bright); border-color: var(--p873-gold-bright); }
+.about-four__text-bottom { color: var(--p873-navy); font-family: Georgia,serif; }
+.about-four__bg { filter: sepia(1) saturate(3) hue-rotate(10deg) brightness(0.9) opacity(0.15); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   13. PROGRAM CARDS — SERVICE THREE
+──────────────────────────────────────────────────────────────────── */
+.service-three__icon {
+  background-color: #f0ebe0;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+.service-three__icon svg {
+  width: 38px !important; height: 38px !important;
+  color: var(--p873-gold) !important; stroke: var(--p873-gold) !important; fill: none !important;
+  transition: color 0.35s ease, stroke 0.35s ease !important;
+}
+.service-three__item:hover .service-three__icon     { background-color: var(--p873-gold-bright) !important; }
+.service-three__item:hover .service-three__icon svg { color: var(--p873-navy) !important; stroke: var(--p873-navy) !important; }
+.service-three__title { color: var(--p873-navy); font-family: Georgia,serif; }
+.service-three__item  { border-bottom-color: rgba(12,34,68,0.12); }
+
+@media (max-width: 991px) { .service-three__icon svg { width: 32px !important; height: 32px !important; } }
+@media (max-width: 767px) { .service-three__icon svg { width: 28px !important; height: 28px !important; } }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   14. HOW WE WORK parallax section
+──────────────────────────────────────────────────────────────────── */
+.how-work-one    { background-color: var(--p873-navy); }
+.how-work-one__bg { filter: sepia(1) saturate(3) hue-rotate(10deg) brightness(0.5) opacity(0.2); }
+.how-work-one__play {
+  border-color: var(--p873-gold-bright);
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+.how-work-one__play svg {
+  width: 22px !important; height: 22px !important;
+  color: var(--p873-gold-bright) !important; fill: var(--p873-gold-bright) !important;
+  transition: color 0.35s ease, fill 0.35s ease !important; transform: translateX(2px);
+}
+.how-work-one__play:hover svg  { color: var(--p873-navy) !important; fill: var(--p873-navy) !important; }
+.how-work-one__play i          { color: var(--p873-gold-bright); }
+.how-work-one__play > span     { border-color: rgba(212,168,48,0.15); }
+.how-work-one__item                { border-color: rgba(255,255,255,0.15); }
+.how-work-one__item::after         { background-color: var(--p873-gold-bright); }
+.how-work-one__item__number        { background-color: var(--p873-gold-bright); }
+.how-work-one__item__number::after { color: var(--p873-navy); }
+.how-work-one__item__title     { color: #ffffff; font-family: Georgia,serif; }
+.how-work-one__item:hover .how-work-one__item__title { color: var(--p873-navy); }
+.how-work-one__item__text      { color: rgba(255,255,255,0.75); }
+.how-work-one__item:hover .how-work-one__item__text  { color: var(--p873-navy); }
+.how-work-one .sec-title__title { color: #ffffff; }
+.how-work-one__shape-box img   { filter: sepia(1) saturate(4) hue-rotate(15deg) brightness(0.9); }
+
+@media (max-width: 480px) { .how-work-one__play svg { width: 18px !important; height: 18px !important; } }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   15. IMPACT STATS — ABOUT INFO THREE
+   v1.11 fix: hover now FLIPS colours — circle→gold, icon→navy on hover.
+──────────────────────────────────────────────────────────────────── */
+.about-info-three__inner        { background-color: var(--p873-gold-bright); }
+.about-info-three__inner__inner { background-color: #ffffff; }
+.about-info-three .sec-title__tagline,
+.about-info-three .sec-title__title { color: var(--p873-navy); }
+
+/* Default: navy circle + gold icon */
+.about-info-three__funfact__icon {
+  background-color: var(--p873-navy);
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  transition: background-color 0.35s ease !important;
+}
+.about-info-three__funfact__icon svg {
+  width: 36px !important; height: 36px !important;
+  color: var(--p873-gold-bright) !important; stroke: var(--p873-gold-bright) !important; fill: none !important;
+  transition: color 0.35s ease, stroke 0.35s ease !important;
+}
+
+/* Hover: FLIP → gold circle + navy icon */
+.about-info-three__funfact:hover .about-info-three__funfact__icon {
+  background-color: var(--p873-gold-bright) !important;
+}
+.about-info-three__funfact:hover .about-info-three__funfact__icon svg {
+  color: var(--p873-navy) !important;
+  stroke: var(--p873-navy) !important;
+  fill: var(--p873-navy) !important;
+}
+
+.about-info-three__funfact__title { color: var(--p873-navy); font-family: Georgia,serif; }
+.about-info-three__funfact__text  { color: var(--p873-navy); }
+.about-info-three__funfact::after { background-color: rgba(12,34,68,0.15); }
+.about-info-three__inner__bg      { filter: sepia(1) saturate(2) hue-rotate(10deg) brightness(0.9) opacity(0.1); }
+
+@media (max-width: 991px) {
+  .about-info-three__funfact__icon svg { width: 30px !important; height: 30px !important; }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   16. DONATIONS / CAUSES
+──────────────────────────────────────────────────────────────────── */
+.donation-card-four__category { color: var(--p873-gold); }
+.donation-card-four:hover .donation-card-four__category { color: #ffffff; background-color: var(--p873-gold); }
+.donation-card-four__title       { color: var(--p873-navy); font-family: Georgia,serif; }
+.donation-card-four__title:hover { color: var(--p873-gold); }
+.donation-card-four .progress-box__number     { color: var(--p873-gold); }
+.donation-card-four .progress-box__bar        { border-color: var(--p873-gold); }
+.donation-card-four .progress-box__bar__inner { background-color: var(--p873-gold); }
+.donation-card-four__btn       { color: var(--p873-gold); border-color: var(--p873-gold); }
+.donation-card-four__btn:hover { color: var(--p873-navy); background-color: var(--p873-gold-bright); border-color: var(--p873-gold-bright); }
+.donations-four__bg { background-color: rgba(12,34,68,0.04); }
+.donations-four .sec-title__title { color: var(--p873-navy); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   17. TESTIMONIALS
+──────────────────────────────────────────────────────────────────── */
+.testimonials-three--home-4 .testimonials-three__custome-navs button {
+  color: var(--p873-gold); border-color: rgba(12,34,68,0.12);
+}
+.testimonials-three--home-4 .testimonials-three__custome-navs button:hover {
+  background-color: var(--p873-navy); color: #ffffff; border-color: var(--p873-navy);
+}
+.testimonials-three--home-4 .testimonials-card          { border-color: rgba(12,34,68,0.12); }
+.testimonials-three--home-4 .testimonials-card:hover    { border-color: var(--p873-gold); }
+.testimonials-three--home-4 .testimonials-card .testimonials-card__quote span  { color: var(--p873-gold); }
+.testimonials-three--home-4 .testimonials-card .testimonials-card__name        { font-family: Georgia,serif; color: var(--p873-navy); }
+.testimonials-three--home-4 .testimonials-card .testimonials-card__designation { color: var(--p873-gold); }
+.testimonials-three--home-4 .testimonials-card .video-button       { background-color: var(--p873-navy); }
+.testimonials-three--home-4 .testimonials-card .video-button:hover { background-color: var(--p873-gold-bright); }
+.testimonials-three--home-4 .testimonials-card .video-button span  { color: #ffffff; }
+.cleenhearts-ratings span { color: var(--p873-gold-bright); }
+.testimonials-three--home-4 .sec-title__title { color: var(--p873-navy); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   18. FAQ
+──────────────────────────────────────────────────────────────────── */
+.faq-two                           { background-color: #f5f0e8; }
+.faq-two .cleenhearts-accordion .accordion { background-color: #ffffff; }
+.faq-two .cleenhearts-accordion .accordion-title__icon { background-color: #f0ebe0; }
+.faq-two .cleenhearts-accordion .accordion-title__icon span { color: var(--p873-gold); }
+.faq-two .cleenhearts-accordion .active .accordion-title h4 { color: var(--p873-gold); }
+.faq-two .cleenhearts-accordion .active .accordion-title__icon { background-color: var(--p873-navy); }
+.faq-two .cleenhearts-accordion .active .accordion-title__icon span { color: var(--p873-gold-bright); }
+.faq-two__image__border { background-color: var(--p873-navy); }
+.faq-two__bg { filter: sepia(1) saturate(2) hue-rotate(10deg) brightness(0.9) opacity(0.08); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   19. BLOG CARDS
+──────────────────────────────────────────────────────────────────── */
+.blog-card-five__meta li a span  { color: var(--p873-gold); }
+.blog-card-five__title           { color: var(--p873-navy); font-family: Georgia,serif; }
+.blog-card-five__title:hover, .blog-card-five__title a:hover { color: var(--p873-gold); }
+.blog-card-five__btn::after      { background-color: var(--p873-navy); }
+.blog-card-five__date__day       { background-color: var(--p873-navy); color: #ffffff; }
+.blog-card-five__date__month     { color: var(--p873-navy); }
+.blog-four__custome-navs button       { color: var(--p873-gold); border-color: rgba(12,34,68,0.12); }
+.blog-four__custome-navs button:hover { background-color: var(--p873-navy); color: #ffffff; border-color: var(--p873-navy); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   20. CLIENT / PARTNER CAROUSEL
+──────────────────────────────────────────────────────────────────── */
+.client-carousel--home-4 .client-carousel__one .owl-nav button span:hover {
+  background-color: var(--p873-navy); color: #ffffff;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   21. OWL CAROUSEL
+──────────────────────────────────────────────────────────────────── */
+.cleenhearts-owl__carousel--basic-nav .owl-nav button span       { background-color: #f0ebe0; color: var(--p873-navy); }
+.cleenhearts-owl__carousel--basic-nav .owl-nav button span:hover { background-color: var(--p873-navy); color: var(--p873-gold-bright); }
+.cleenhearts-owl__carousel--basic-nav .owl-dots .owl-dot span    { background-color: rgba(12,34,68,0.25); }
+.cleenhearts-owl__carousel--basic-nav .owl-dots .owl-dot:hover span,
+.cleenhearts-owl__carousel--basic-nav .owl-dots .owl-dot.active span { background-color: var(--p873-gold); }
+.cleenhearts-owl__carousel--basic-nav .owl-dots .owl-dot::after  { border-color: var(--p873-gold); }
+.cleenhearts-owl__carousel--basic-nav .owl-nav::before,
+.cleenhearts-owl__carousel--basic-nav .owl-nav::after            { background-color: rgba(12,34,68,0.1); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   22. VIDEO BUTTON & PLAY ICONS
+──────────────────────────────────────────────────────────────────── */
+.video-button            { background-color: var(--p873-gold-bright); }
+.video-button span       { color: var(--p873-navy); }
+.video-button:hover      { background-color: var(--p873-navy); }
+.video-button:hover span { color: var(--p873-gold-bright); }
+.video-button__ripple::before,
+.video-button__ripple::after { box-shadow: 0 0 0 0 rgba(var(--p873-gold-rgb),0.5); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   23. PROGRESS BARS
+──────────────────────────────────────────────────────────────────── */
+.progress-box__bar                { border-color: var(--p873-gold); }
+.progress-box__bar__inner         { background-color: var(--p873-gold); }
+.progress-box__bar__inner::before { background-color: var(--p873-gold); }
+.progress-box__bar__inner::after  { background-color: #ffffff; }
+.progress-box__number             { color: var(--p873-gold); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   24. SCROLL TO TOP
+──────────────────────────────────────────────────────────────────── */
+.scroll-to-top--two .scroll-to-top__text  { color: var(--p873-gold); }
+.scroll-to-top--two .scroll-to-top__inner { background-color: var(--p873-gold); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   25. SOCIAL LINKS
+──────────────────────────────────────────────────────────────────── */
+.social-link-two a { color: var(--p873-navy); border-color: var(--p873-navy); }
+.social-link-two a:hover { color: #ffffff; background-color: var(--p873-gold); border-color: transparent; }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   26. SEARCH POPUP
+──────────────────────────────────────────────────────────────────── */
+.search-popup--two .cleenhearts-btn       { background-color: var(--p873-navy); color: var(--p873-gold-bright); }
+.search-popup--two .cleenhearts-btn:hover { background-color: var(--p873-gold-bright); color: var(--p873-navy); }
+.search-popup__form .cleenhearts-btn       { background-color: var(--p873-gold-bright); color: var(--p873-navy); }
+.search-popup__form .cleenhearts-btn:hover { background-color: var(--p873-navy); color: var(--p873-gold-bright); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   27. PAGE HEADER
+──────────────────────────────────────────────────────────────────── */
+.page-header { background-color: var(--p873-navy); }
+.page-header__bg::after {
+  background: linear-gradient(90deg,
+    rgba(var(--p873-navy-rgb),0.85) 0%, rgba(var(--p873-navy-rgb),0.85) 100%);
+}
+.page-header__title { color: #ffffff; font-family: Georgia,serif; }
+.cleenhearts-breadcrumb li         { color: rgba(255,255,255,0.8); }
+.cleenhearts-breadcrumb li i       { color: var(--p873-gold-bright); }
+.cleenhearts-breadcrumb li a:hover { color: var(--p873-gold-bright); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   28. SIDEBAR
+──────────────────────────────────────────────────────────────────── */
+.sidebar__categories li a:hover::after { background-color: var(--p873-gold-bright); }
+.sidebar__categories li a:hover        { color: var(--p873-navy); }
+.sidebar__tags a:hover                 { color: var(--p873-navy); background-color: var(--p873-gold-bright); }
+.sidebar__comments__icon               { color: var(--p873-gold); }
+.sidebar__comments__icon::after        { background-color: var(--p873-gold-bright); }
+li:hover .sidebar__comments__icon      { color: var(--p873-navy); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   29. CONTACT INFO ICONS
+──────────────────────────────────────────────────────────────────── */
+.contact-information__phone__icon        { border-color: var(--p873-gold); }
+.contact-information__phone__icon span   { color: var(--p873-gold); }
+.contact-information__phone__icon::after { background-color: var(--p873-gold-bright); }
+.contact-information__phone:hover .contact-information__phone__icon span { color: var(--p873-navy); }
+.contact-one__info__icon               { border-color: var(--p873-gold); }
+.contact-one__info__icon span          { color: var(--p873-gold); }
+.contact-one__info__icon::after        { background-color: var(--p873-gold-bright); }
+.contact-one__info__item:hover .contact-one__info__icon       { border-color: transparent; }
+.contact-one__info__item:hover .contact-one__info__icon span  { color: var(--p873-navy); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   30. ACCORDION
+──────────────────────────────────────────────────────────────────── */
+.cleenhearts-accordion .accordion { background-color: #f5f0e8; }
+.cleenhearts-accordion .accordion-title__icon::after,
+.cleenhearts-accordion .accordion-title__icon::before { background-color: var(--p873-navy); }
+.cleenhearts-accordion .active .accordion-title h4 { color: var(--p873-gold); }
+.cleenhearts-accordion .active .accordion-title__icon::after,
+.cleenhearts-accordion .active .accordion-title__icon::before { background-color: var(--p873-gold); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   31. ICON FONT FIX
+──────────────────────────────────────────────────────────────────── */
+[class^="cleenhearts-one-icon-"],[class*=" cleenhearts-one-icon-"],
+[class^="icon-"],[class*=" icon-"] {
+  font-family: 'cleenhearts-icon','icomoon','Font Awesome 5 Free',sans-serif !important;
+  speak: never; font-style: normal; font-weight: normal; font-variant: normal;
+  text-transform: none; line-height: 1;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: inline-block;
+}
+[class^="cleenhearts-one-icon-"]::before,
+[class*=" cleenhearts-one-icon-"]::before { color: inherit; }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   32. POST PAGINATION
+──────────────────────────────────────────────────────────────────── */
+.post-pagination a:hover         { border-color: var(--p873-gold); color: var(--p873-gold); }
+.post-pagination li:last-child a { background-color: var(--p873-navy); color: #ffffff; }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   33. DONATION CARD HOVER ACCENT
+──────────────────────────────────────────────────────────────────── */
+.donation-card__category                      { color: var(--p873-gold); }
+.donation-card:hover .donation-card__category { background-color: var(--p873-gold-bright); color: var(--p873-navy); }
+.donation-card__title:hover                   { color: var(--p873-gold); }
+.donation-card__btn                           { border-color: var(--p873-navy); }
+.donation-card__btn:hover                     { background-color: var(--p873-gold-bright); border-color: var(--p873-gold-bright); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   34. VOLUNTEER CARD
+──────────────────────────────────────────────────────────────────── */
+.volunteer-card__social              { background-color: #f0ebe0; }
+.volunteer-card__social span         { color: var(--p873-gold); }
+.volunteer-card__social:hover::after { background-color: var(--p873-gold-bright); }
+.volunteer-card__social:hover span   { color: var(--p873-navy); }
+.volunteer-card__designation         { color: var(--p873-gold); }
+.volunteer-card:hover .volunteer-card__designation { color: var(--p873-navy); }
+.volunteer-card__content::after      { background-color: var(--p873-gold-bright); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   35. TYPOGRAPHY — Georgia on all headings
+──────────────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6,
+.sec-title__title, .sec-title--two .sec-title__title,
+.main-slider-four__title, .main-slider-four__sub-title,
+.donation-card-four__title, .service-two__title, .service-three__title,
+.about-four__experience__year, .about-four__experience__text,
+.about-four__text-bottom, .how-work-one__item__title,
+.about-info-three__funfact__title,
+.testimonials-three--home-4 .testimonials-card .testimonials-card__name,
+.blog-card-five__title, .page-header__title {
+  font-family: Georgia,'Times New Roman',Times,serif;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   36. CUSTOM RADIO & FORM ACCENT
+──────────────────────────────────────────────────────────────────── */
+.custom-radio__input:checked + .custom-radio__title::before { border-color: var(--p873-gold); }
+.custom-radio__input:checked + .custom-radio__title::after  { background-color: var(--p873-gold); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   37. UI DATEPICKER
+──────────────────────────────────────────────────────────────────── */
+.ui-datepicker .ui-datepicker-header { background-color: var(--p873-navy); }
+.ui-datepicker-calendar .ui-state-highlight,
+.ui-datepicker-calendar .ui-widget-content .ui-state-highlight { background-color: var(--p873-navy); color: #ffffff; }
+.ui-datepicker-calendar .ui-state-default:hover { background-color: var(--p873-navy); color: #ffffff; }
+.ui-datepicker .ui-datepicker-prev:hover,
+.ui-datepicker .ui-datepicker-next:hover        { background-color: var(--p873-navy); color: #ffffff; }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   38. SUBSCRIBE SECTION
+──────────────────────────────────────────────────────────────────── */
+.subscribe { background-color: var(--p873-navy); }
+.subscribe__bg::after {
+  background: linear-gradient(90deg,
+    rgba(var(--p873-navy-rgb),0.85) 0%, rgba(var(--p873-navy-rgb),0.85) 100%);
+}
+.subscribe__form__input       { border-color: rgba(212,168,48,0.5); }
+.subscribe__form__input:focus { border-color: var(--p873-gold-bright); }
+.subscribe__form__btn         { background-color: var(--p873-gold-bright); color: var(--p873-navy); }
+.subscribe__form__btn:hover   { background-color: #ffffff; color: var(--p873-navy); }
+.subscribe__title             { color: #ffffff; }
+.subscribe__shape__one, .subscribe__shape__one::after { background-color: var(--p873-gold); border-color: var(--p873-gold); }
+.subscribe__shape__two, .subscribe__shape__two::after { background-color: rgba(212,168,48,0.3); border-color: var(--p873-gold-bright); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   39. SIDEBAR ONE (fly-out panel)
+──────────────────────────────────────────────────────────────────── */
+.sidebar-one__content              { background-color: var(--p873-navy); }
+.sidebar-one__close:hover          { color: var(--p873-gold-bright); }
+.sidebar-one__information__icon    { color: var(--p873-gold-bright); }
+.sidebar-one__socila a:hover       { color: var(--p873-gold-bright); }
+.sidebar-one__newsletter__btn      { background-color: var(--p873-gold-bright); }
+.sidebar-one__newsletter__btn:hover { background-color: var(--p873-navy); }
+.sidebar-one__newsletter__btn:hover i { color: var(--p873-gold-bright); }
+.sidebar-one__newsletter__btn i    { color: var(--p873-navy); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   40. GALLERY CAPTION
+──────────────────────────────────────────────────────────────────── */
+.gallery-one__card__hover::after {
+  content: attr(data-caption);
+  position: absolute; bottom: 20px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  color: #ffffff; font-size: 14px; opacity: 0;
+  transition: all 0.3s ease; pointer-events: none; white-space: nowrap;
+}
+.gallery-one__card:hover .gallery-one__card__hover::after {
+  opacity: 1; transform: translateX(-50%) translateY(0);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   41. MODERN EVENTS UI
+──────────────────────────────────────────────────────────────────── */
+.event-filters { display: inline-flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.event-filter-pill {
+  padding: 10px 22px; font-size: 14px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.5px; border: 1px solid rgba(12,34,68,0.2); border-radius: 100px;
+  background: transparent; color: var(--p873-navy); cursor: pointer; transition: all 0.3s ease;
+}
+.event-filter-pill:hover, .event-filter-pill.active {
+  background: var(--p873-gold-bright); border-color: var(--p873-gold-bright); color: var(--p873-navy);
+  transform: translateY(-2px); box-shadow: 0 4px 12px rgba(var(--p873-gold-rgb),0.3);
+}
+.event-card-four { transition: all 0.4s cubic-bezier(0.25,0.8,0.25,1); background: #ffffff; }
+.event-card-four:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+.event-card-four__image img { transition: transform 0.6s ease; }
+.event-card-four:hover .event-card-four__image img { transform: scale(1.08); }
+.schedule-row { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid rgba(12,34,68,0.12); }
+.schedule-row:last-child { border-bottom: none; }
+.schedule-time       { min-width: 90px; font-family: Georgia,serif; font-weight: 700; color: var(--p873-gold); font-size: 15px; }
+.schedule-content h4 { font-family: Georgia,serif; font-size: 18px; color: var(--p873-navy); margin-bottom: 6px; }
+.schedule-content p  { font-size: 15px; color: #757277; margin-bottom: 0; }
+.speaker-card { display: flex; align-items: center; gap: 15px; padding: 15px; background: #f5f0e8; border-radius: 12px; transition: all 0.3s ease; }
+.speaker-card:hover { background: #ffffff; box-shadow: 0 8px 20px rgba(0,0,0,0.06); transform: translateY(-4px); }
+.speaker-card img   { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid #ffffff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.speaker-info h4    { font-family: Georgia,serif; font-size: 16px; color: var(--p873-navy); margin-bottom: 4px; }
+.speaker-info p     { font-size: 14px; color: #757277; margin-bottom: 0; }
+.sidebar-card { padding: 25px; background: #f5f0e8; border-radius: 16px; border: 1px solid rgba(12,34,68,0.12); }
+.sidebar-card h4 { font-family: Georgia,serif; font-size: 18px; color: var(--p873-navy); margin-bottom: 15px; }
+.info-list { list-style: none; padding: 0; margin: 0; }
+.info-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: #757277; margin-bottom: 12px; }
+.info-list li i { color: var(--p873-gold); margin-top: 3px; }
+
+@media (max-width: 991px) {
+  .event-filter-pill { padding: 8px 18px; font-size: 13px; }
+  .schedule-row { gap: 14px; } .schedule-time { min-width: 70px; font-size: 14px; }
+  .schedule-content h4 { font-size: 16px; }
+  .speaker-card { gap: 12px; padding: 12px; } .speaker-card img { width: 58px; height: 58px; }
+  .sidebar-card { padding: 20px; }
+}
+@media (max-width: 767px) {
+  .event-filters { gap: 8px; } .event-filter-pill { padding: 7px 14px; font-size: 12px; }
+  .schedule-row { flex-direction: column; gap: 6px; padding: 16px 0; } .schedule-time { min-width: unset; }
+  .speaker-card { flex-direction: column; text-align: center; } .speaker-info { text-align: center; }
+}
+@media (max-width: 480px) {
+  .event-filter-pill { padding: 7px 12px; font-size: 11px; letter-spacing: 0; }
+  .sidebar-card { padding: 16px; border-radius: 12px; }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   42. CTA SECTION — join-one
+──────────────────────────────────────────────────────────────────── */
+.join-one { position: relative; isolation: isolate; padding-bottom: 140px; }
+.join-one__inner { position: relative; z-index: 2; overflow: visible; }
+.join-one__box { display: inline-flex; gap: 15px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+.join-one__box .cleenhearts-btn-two, .join-one__box .cleenhearts-btn, .join-one__box > a {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  width: auto !important; min-width: 180px !important; white-space: nowrap !important; box-sizing: border-box !important;
+}
+.about-four .cleenhearts-btn-two, .service-three .cleenhearts-btn-two,
+.contact-one .cleenhearts-btn-two, .donate-page__form .cleenhearts-btn-two,
+.volunteer-details__contact .cleenhearts-btn-two, .events-four .cleenhearts-btn-two,
+.join-one .cleenhearts-btn-two {
+  color: var(--p873-gold); border-color: var(--p873-gold); background-color: transparent;
+}
+.about-four .cleenhearts-btn-two:hover, .service-three .cleenhearts-btn-two:hover,
+.contact-one .cleenhearts-btn-two:hover, .donate-page__form .cleenhearts-btn-two:hover,
+.volunteer-details__contact .cleenhearts-btn-two:hover, .events-four .cleenhearts-btn-two:hover,
+.join-one .cleenhearts-btn-two:hover {
+  color: var(--p873-navy); background-color: var(--p873-gold-bright); border-color: var(--p873-gold-bright);
+}
+@media (max-width: 991px) { .join-one { padding-bottom: 100px; } .join-one__box { justify-content: flex-start; } }
+@media (max-width: 767px) {
+  .join-one { padding-bottom: 70px; }
+  .join-one__box { justify-content: center; width: 100%; }
+  .join-one__box .cleenhearts-btn-two, .join-one__box .cleenhearts-btn,
+  .join-one__box > a { width: auto !important; min-width: 160px !important; }
+}
+@media (max-width: 480px) { .join-one { padding-bottom: 50px; } }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   43. FORM INPUT PLACEHOLDERS — four vendor blocks
+──────────────────────────────────────────────────────────────────── */
+.form-one__control__input::placeholder,
+.contact-one__form .form-one__control__input::placeholder,
+.donate-page__form input::placeholder, .donate-page__form textarea::placeholder,
+.volunteer-page__form input::placeholder, .volunteer-page__form textarea::placeholder,
+.checkout-page__input-box input::placeholder, .checkout-page__input-box textarea::placeholder {
+  color: rgba(12,34,68,0.45); font-size: 15px; font-weight: 400; text-transform: none; opacity: 1;
+}
+.form-one__control__input::-webkit-input-placeholder,
+.contact-one__form .form-one__control__input::-webkit-input-placeholder,
+.donate-page__form input::-webkit-input-placeholder, .donate-page__form textarea::-webkit-input-placeholder,
+.volunteer-page__form input::-webkit-input-placeholder, .volunteer-page__form textarea::-webkit-input-placeholder,
+.checkout-page__input-box input::-webkit-input-placeholder, .checkout-page__input-box textarea::-webkit-input-placeholder {
+  color: rgba(12,34,68,0.45); font-size: 15px; font-weight: 400; text-transform: none; opacity: 1;
+}
+.form-one__control__input::-moz-placeholder,
+.contact-one__form .form-one__control__input::-moz-placeholder,
+.donate-page__form input::-moz-placeholder, .donate-page__form textarea::-moz-placeholder,
+.volunteer-page__form input::-moz-placeholder, .volunteer-page__form textarea::-moz-placeholder,
+.checkout-page__input-box input::-moz-placeholder, .checkout-page__input-box textarea::-moz-placeholder {
+  color: rgba(12,34,68,0.45); font-size: 15px; font-weight: 400; text-transform: none; opacity: 1;
+}
+.form-one__control__input:-ms-input-placeholder,
+.contact-one__form .form-one__control__input:-ms-input-placeholder,
+.donate-page__form input:-ms-input-placeholder, .donate-page__form textarea:-ms-input-placeholder,
+.volunteer-page__form input:-ms-input-placeholder, .volunteer-page__form textarea:-ms-input-placeholder,
+.checkout-page__input-box input:-ms-input-placeholder, .checkout-page__input-box textarea:-ms-input-placeholder {
+  color: rgba(12,34,68,0.45); font-size: 15px; font-weight: 400; text-transform: none; opacity: 1;
+}
+.form-one__control__input, .contact-one__form input,
+.donate-page__form input, .volunteer-page__form input, .checkout-page__input-box input,
+.donate-page__form textarea, .volunteer-page__form textarea, .checkout-page__input-box textarea {
+  display: block; width: 100%; line-height: normal; box-sizing: border-box;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   44. BLOG CARD FIX
+──────────────────────────────────────────────────────────────────── */
+.blog-four .blog-card-five { position: relative; }
+.blog-four .blog-card-five__image { position: relative; overflow: hidden; }
+.blog-four .blog-card-five__image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.blog-four .blog-card-five:hover .blog-card-five__image img { transform: scale(1.06); }
+.blog-four .blog-card-five__date { position: absolute; top: 20px; right: 20px; z-index: 3; }
+.blog-four .blog-card-five__date__day   { background-color: var(--p873-navy); color: #ffffff; }
+.blog-four .blog-card-five__date__month { color: var(--p873-navy); }
+.blog-four .blog-card-five__content { position: relative; z-index: 2; text-align: left; margin-top: max(var(--_blog-card-mt,-40px),-40px); background-color: #ffffff; }
+.blog-four .blog-card-five__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 10px; list-style: none; padding: 0; text-align: left; }
+.blog-four .blog-card-five__meta li, .blog-four .blog-card-five__meta li a { color: #757277; font-size: 14px; text-align: left; }
+.blog-four .blog-card-five__meta li a:hover { color: var(--p873-gold); }
+.blog-four .blog-card-five__title { text-align: left; font-family: Georgia,'Times New Roman',Times,serif; color: var(--p873-navy); font-size: 18px; line-height: 1.4; margin-bottom: 16px; }
+.blog-four .blog-card-five__title a       { color: var(--p873-navy); text-decoration: none; }
+.blog-four .blog-card-five__title a:hover { color: var(--p873-gold); }
+.events-grid .event-card-four__content { text-align: left; }
+.events-grid .event-card-four__text { font-size: 15px; line-height: 1.65; color: #757277; margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
+.events-one .event-card-two__content { text-align: left; }
+.events-one .event-card-two__text { font-size: 15px; line-height: 1.65; color: #757277; margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
+.events-two .event-card-three__content { text-align: left; }
+.events-two .event-card-three__text { font-size: 15px; line-height: 1.65; color: #757277; margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
+.events-grid .event-card-four__meta, .events-one .event-card-two__meta,
+.events-two .event-card-three__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+@media (max-width: 575px) {
+  .blog-four .blog-card-five__title { font-size: 16px; }
+  .events-grid .event-card-four__text, .events-one .event-card-two__text,
+  .events-two .event-card-three__text { -webkit-line-clamp: 4; font-size: 14px; }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   45. PARAGRAPH READABILITY
+──────────────────────────────────────────────────────────────────── */
+p { font-weight: 450; line-height: 1.75; letter-spacing: 0.01em; }
+@supports not (font-weight: 450) { p { font-weight: 500; } }
+.service-two__text, .service-three__text, .about-four__text,
+.how-work-one__item__text, .about-info-three__funfact__text,
+.blog-card-five__text, .event-card-four__text, .event-card-two__text,
+.event-card-three__text, .testimonials-card__text, .schedule-content p,
+.speaker-info p, .info-list li { font-weight: 450; line-height: 1.75; }
+@supports not (font-weight: 450) {
+  .service-two__text, .service-three__text, .about-four__text,
+  .how-work-one__item__text, .about-info-three__funfact__text,
+  .blog-card-five__text, .event-card-four__text, .event-card-two__text,
+  .event-card-three__text, .testimonials-card__text, .schedule-content p,
+  .speaker-info p, .info-list li { font-weight: 500; }
+}
+.cleenhearts-accordion .accordion-content p { font-weight: 450; line-height: 1.78; }
+@supports not (font-weight: 450) { .cleenhearts-accordion .accordion-content p { font-weight: 500; } }
+.blog-details__content p, .about-four__text { font-weight: 450; line-height: 1.80; }
+@supports not (font-weight: 450) { .blog-details__content p, .about-four__text { font-weight: 500; } }
+.footer-four__info__item p, .footer-four__info__item a,
+.footer-four__contact__item p, .footer-four__contact__item a,
+.footer-four__info-inner p { font-weight: 500; }
+@media (max-width: 767px) { p { line-height: 1.68; } }
+@media (max-width: 480px) { p { font-size: 15px; line-height: 1.65; } }
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   ▼▼▼  v1.12 NEW / REWRITTEN SECTIONS  ▼▼▼
+   ═══════════════════════════════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────────────────────────────────
+   46. CONTACT & VOLUNTEER FORMS — NAVY BACKGROUND + LAYOUT FIX
+   ──────────────────────────────────────────────────────────────────
+   Contact page (contact.php):
+   • The form lives inside .contact-one__form > .contact-one__form__inner
+   • Parent row uses align-items:stretch so the form column matches
+     the info column height (stretches down to social icons).
+   • Navy bg card, white inputs with vertically centred placeholders.
+
+   Volunteer page (volunteer.php):
+   • The form lives inside section.contact-page > .container > .col-lg-8
+     wrapped in form.contact-one__form > .contact-one__form__inner
+   • Same navy card treatment.
+──────────────────────────────────────────────────────────────────── */
+
+/* ── Contact page: stretch row so form column = info column height ── */
+.contact-page .contact-page > .container > .row,
+section.contact-page .row.gutter-y-50 {
+  align-items: stretch !important;
+}
+
+/* ── Navy card: the actual visible form container ── */
+/* contact.php: .contact-one__form wraps everything including __inner */
+/* volunteer.php: same class structure */
+.contact-one__form,
+form.contact-one__form {
+  background-color: var(--p873-navy) !important;
+  border-radius: 20px !important;
+  padding: 40px !important;
+  box-sizing: border-box !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* The inner wrapper — transparent so navy shows through from parent */
+.contact-one__form .contact-one__form__inner,
+form.contact-one__form .contact-one__form__inner {
+  background-color: transparent !important;
+  padding: 0 !important;
+  flex: 1 !important;
+}
+
+/* Remove any bg-image on the form wrapper that could cover navy */
+.contact-one__form .contact-one__form__bg {
+  display: none !important;
+}
+
+/* Title inside navy form card → white */
+.contact-one__form .contact-one__title,
+.contact-one__form h3,
+.contact-one__form h4 {
+  color: #ffffff !important;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  margin-bottom: 24px;
+}
+
+/* ── All form inputs / selects / textareas → white on navy ── */
+.contact-one__form input[type="text"],
+.contact-one__form input[type="email"],
+.contact-one__form input[type="tel"],
+.contact-one__form input[type="number"],
+.contact-one__form input[type="password"],
+.contact-one__form select,
+.contact-one__form .form-one__control__input {
+  background-color: #ffffff !important;
+  color: var(--p873-navy) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 10px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  /* Vertically centre single-line field placeholder */
+  height: 52px !important;
+  line-height: 52px !important;
+  padding: 0 18px !important;
+  display: block !important;
+  font-size: 15px !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* Textarea — restore natural height, top-aligned */
+.contact-one__form textarea,
+.contact-one__form .form-one__control__input.form-one__control__message {
+  background-color: #ffffff !important;
+  color: var(--p873-navy) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 10px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  height: auto !important;
+  min-height: 130px !important;
+  line-height: 1.55 !important;
+  padding: 14px 18px !important;
+  display: block !important;
+  font-size: 15px !important;
+  resize: vertical !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* Select arrow visible on white bg */
+.contact-one__form select {
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+  cursor: pointer !important;
+}
+
+/* Gold focus ring on form fields */
+.contact-one__form input:focus,
+.contact-one__form select:focus,
+.contact-one__form textarea:focus {
+  outline: none !important;
+  border-color: var(--p873-gold-bright) !important;
+  box-shadow: 0 0 0 3px rgba(var(--p873-gold-rgb), 0.20) !important;
+}
+
+/* Placeholder colour on white inputs — navy tinted */
+.contact-one__form input::placeholder,
+.contact-one__form select::placeholder,
+.contact-one__form textarea::placeholder {
+  color: rgba(12, 34, 68, 0.50) !important;
+  opacity: 1 !important;
+  line-height: normal !important;
+}
+.contact-one__form input::-webkit-input-placeholder,
+.contact-one__form textarea::-webkit-input-placeholder,
+.contact-one__form select::-webkit-input-placeholder {
+  color: rgba(12, 34, 68, 0.50) !important;
+  opacity: 1 !important;
+}
+.contact-one__form input::-moz-placeholder,
+.contact-one__form textarea::-moz-placeholder {
+  color: rgba(12, 34, 68, 0.50) !important;
+  opacity: 1 !important;
+}
+.contact-one__form input:-ms-input-placeholder,
+.contact-one__form textarea:-ms-input-placeholder {
+  color: rgba(12, 34, 68, 0.50) !important;
+  opacity: 1 !important;
+}
+
+/* Submit / send button — sits below all fields, never overlaps */
+.contact-one__form button[type="submit"],
+.contact-one__form input[type="submit"],
+.contact-one__form .form-one__btn,
+.contact-one__form .cleenhearts-btn-two {
+  width: 100% !important;
+  background-color: var(--p873-gold-bright) !important;
+  color: var(--p873-navy) !important;
+  border: 2px solid var(--p873-gold-bright) !important;
+  border-radius: 10px !important;
+  padding: 16px 32px !important;
+  font-family: Georgia, 'Times New Roman', Times, serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  margin-top: 20px !important;
+  position: relative !important;
+  z-index: 2 !important;
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease !important;
+  text-align: center !important;
+}
+
+.contact-one__form button[type="submit"]:hover,
+.contact-one__form input[type="submit"]:hover,
+.contact-one__form .form-one__btn:hover,
+.contact-one__form .cleenhearts-btn-two:hover {
+  background-color: #ffffff !important;
+  color: var(--p873-navy) !important;
+  border-color: #ffffff !important;
+}
+
+/* ── form-one__control spacing — ensure proper gap between fields ── */
+.contact-one__form .form-one__control {
+  margin-bottom: 16px !important;
+}
+.contact-one__form .form-one__control__message {
+  margin-bottom: 0 !important;
+}
+
+/* Responsive tweaks */
+@media (max-width: 991px) {
+  .contact-one__form { padding: 30px !important; }
+}
+@media (max-width: 767px) {
+  .contact-one__form { padding: 24px 18px !important; }
+  .contact-one__form input[type="text"],
+  .contact-one__form input[type="email"],
+  .contact-one__form input[type="tel"],
+  .contact-one__form select {
+    height: 48px !important;
+    line-height: 48px !important;
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   47. GALLERY LOAD MORE BUTTON — separated from CTA
+   ──────────────────────────────────────────────────────────────────
+   v1.11 fix retained: gallery section gets explicit padding-bottom
+   so the load-more button never touches the .join-one CTA block.
+──────────────────────────────────────────────────────────────────── */
+
+.gallery-one {
+  padding-bottom: 80px !important;
+  position: relative;
+  z-index: 0;
+}
+
+.gallery-one__btn,
+.gallery-one .gallery-one__btn,
+.gallery-one__load-more,
+.gallery-one [class*="btn-wrap"],
+.gallery-one .text-center,
+.gallery-one > .container > .row + .text-center,
+.gallery-one > .container > .text-center {
+  display: block !important;
+  width: fit-content !important;
+  margin: 56px auto 0 !important;
+  clear: both !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.gallery-one__btn .cleenhearts-btn,
+.gallery-one__load-more .cleenhearts-btn,
+.gallery-one .text-center .cleenhearts-btn,
+.gallery-one [class*="btn-wrap"] .cleenhearts-btn {
+  background-color: var(--p873-navy) !important;
+  color: #ffffff !important;
+  border: 2px solid var(--p873-gold-bright) !important;
+  transition: background-color 0.35s ease, color 0.35s ease !important;
+}
+
+.gallery-one__btn .cleenhearts-btn:hover,
+.gallery-one__load-more .cleenhearts-btn:hover,
+.gallery-one .text-center .cleenhearts-btn:hover,
+.gallery-one [class*="btn-wrap"] .cleenhearts-btn:hover {
+  background-color: var(--p873-gold-bright) !important;
+  color: var(--p873-navy) !important;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   48. STORY SECTION — NAVY BACKGROUND (v1.12)
+   ──────────────────────────────────────────────────────────────────
+   Changed from transparent back to navy blue background.
+   All text, taglines, headings and body copy adjusted for legibility
+   on the dark background. Reverts v1.11's transparent override.
+──────────────────────────────────────────────────────────────────── */
+
+/* Section background — navy */
+.story-one {
+  background-color: var(--p873-navy) !important;
+}
+
+/* Tagline — gold on navy */
+.story-one .sec-title__tagline,
+.story-one .sec-title--two .sec-title__tagline {
+  color: var(--p873-gold-bright) !important;
+}
+.story-one .sec-title__tagline::before { background-color: var(--p873-gold-bright) !important; }
+.story-one .sec-title__tagline::after  { border-color: var(--p873-gold-bright) !important; }
+
+/* Main heading — white on navy */
+.story-one .sec-title__title,
+.story-one .sec-title--two .sec-title__title,
+.story-one h3 {
+  color: var(--p873-navy)  !important;
+}
+
+/* Body copy — soft white on navy */
+.story-one .story-one__text,
+.story-one p {
+  color: var(--p873-navy)  !important;
+}
+
+/* Italic emphasis — gold */
+.story-one .story-one__text em,
+.story-one p em {
+  color: var(--p873-navy) !important;
+  font-style: italic;
+}
+
+/* Divider — subtle gold line */
+.story-one .story-one__divider {
+  border-color: rgba(212, 168, 48, 0.30) !important;
+  background-color: rgba(212, 168, 48, 0.30) !important;
+}
+
+/* Founder name — white */
+.story-one .volunteer-profile__name {
+  color: var(--p873-navy)  !important;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+/* Founder designation — gold */
+.story-one .volunteer-profile__designation {
+  color: var(--p873-navy) !important;
+}
+
+/* Profile card — transparent so navy bg shows through */
+.story-one .volunteer-profile,
+.story-one .volunteer-profile__inner {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Decorative shape image — adapt to dark bg */
+.story-one .sec-title__top img {
+  filter: sepia(1) saturate(3) hue-rotate(10deg) brightness(1.1) opacity(0.85) !important;
+}
+
+/* Any list items inside story (about-four__list style) */
+.story-one .about-four__list li {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+.story-one .about-four__list li .about-four__list-icon {
+  background-color: rgba(212, 168, 48, 0.20) !important;
+}
+.story-one .about-four__list li .about-four__list-icon svg {
+  color: var(--p873-gold-bright) !important;
+  stroke: var(--p873-gold-bright) !important;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   49. PROGRAMMES WHITE CONTAINER — fix overflow of buttons
+   ──────────────────────────────────────────────────────────────────
+   The "Which Programme Is Right For You?" join-one CTA on programs.php
+   has a white pill card on the right containing 7 programme link buttons.
+   
+   The buttons are output as two div rows with inline flex and gap.
+   We need them to stack vertically as a column inside the white card,
+   each button full-width, so all 7 clear the container bottom edge.
+──────────────────────────────────────────────────────────────────── */
+
+/* The join-one__box that contains the programme button rows */
+.join-one .join-one__box {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  width: 100% !important;
+  /* White rounded pill card */
+  background-color: #ffffff !important;
+  border-radius: 28px !important;
+  padding: 32px 28px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+/* Each div row of programme buttons inside join-one__box */
+.join-one .join-one__box > div {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  width: 100% !important;
+  margin-top: 0 !important;
+}
+
+/* Remove the inline margin-top on the second row div */
+.join-one .join-one__box > div + div {
+  margin-top: 12px !important;
+}
+
+/* Every programme link button → full width, constrained */
+.join-one .join-one__box > div a.cleenhearts-btn-two {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+  color: var(--p873-gold) !important;
+  border-color: var(--p873-gold) !important;
+  background-color: transparent !important;
+  padding: 10px 20px !important;
+  font-size: 13px !important;
+  letter-spacing: 0.8px !important;
+  min-width: 0 !important;
+  /* Reset any width !importants from §42 */
+  min-width: unset !important;
+}
+
+.join-one .join-one__box > div a.cleenhearts-btn-two:hover {
+  background-color: var(--p873-gold-bright) !important;
+  color: var(--p873-navy) !important;
+  border-color: var(--p873-gold-bright) !important;
+}
+
+/* CTA title on dark background */
+.join-one .join-one__inner h2.join-one__title {
+  color: #ffffff !important;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   50. JOIN-ONE CTA BOX — "Apply Now" pill fix (about.php)
+   ──────────────────────────────────────────────────────────────────
+   On about.php the join-one__box contains:
+   - .volunteer-group (avatar images + +500 count)
+   - span.volunteer-group__title text
+   - a.cleenhearts-btn-two "Apply Now" button
+
+   The white pill card must be flex-column with enough padding so
+   the button sits neatly inside without overflowing the border-radius.
+──────────────────────────────────────────────────────────────────── */
+
+/* Scope to about page join-one — the box with volunteer-group inside */
+.join-one .join-one__box:has(.volunteer-group) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 16px !important;
+  background-color: #ffffff !important;
+  border-radius: 28px !important;
+  padding: 28px 28px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  max-width: 340px !important;
+  width: 100% !important;
+}
+
+/* Volunteer group row — stay in a row */
+.join-one .join-one__box:has(.volunteer-group) .volunteer-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  justify-content: center !important;
+}
+
+/* "Join Our Volunteers" label */
+.join-one .join-one__box:has(.volunteer-group) .volunteer-group__title,
+.join-one .join-one__box:has(.volunteer-group) > span {
+  color: var(--p873-navy) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+/* "Apply Now" button — full width inside the pill */
+.join-one .join-one__box:has(.volunteer-group) > a.cleenhearts-btn-two {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  color: var(--p873-gold) !important;
+  border-color: var(--p873-gold) !important;
+  background-color: transparent !important;
+  padding: 12px 20px !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+}
+
+.join-one .join-one__box:has(.volunteer-group) > a.cleenhearts-btn-two:hover {
+  background-color: var(--p873-gold-bright) !important;
+  color: var(--p873-navy) !important;
+  border-color: var(--p873-gold-bright) !important;
+}
+
+/*
+ * Fallback for browsers without :has() support (Firefox < 121).
+ * We can't detect .volunteer-group via CSS alone without :has(),
+ * so we provide a general tightening of join-one__box that works
+ * everywhere and let :has() refine it where supported.
+ */
+@supports not selector(:has(a)) {
+  .join-one .join-one__box {
+    flex-direction: column !important;
+    align-items: center !important;
+    background-color: #ffffff !important;
+    border-radius: 28px !important;
+    padding: 28px !important;
+    overflow: hidden !important;
+    gap: 16px !important;
+    max-width: 340px !important;
+  }
+  .join-one .join-one__box > a.cleenhearts-btn-two {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    min-width: 0 !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   MOBILE HEADER — Hamburger, logo, and panel (v1.14)
+   ──────────────────────────────────────────────────────────────────
+   The Cleenhearts template uses .mobile-nav__toggler as the hamburger
+   button and .main-header__logo for the logo in both desktop and
+   mobile views. We ensure:
+
+   1. Logo is always visible in the header on all breakpoints.
+   2. Hamburger sits flush right, properly sized and centred.
+   3. Mobile slide-in panel has the logo at the top, navy bg, gold
+      accents, and properly spaced nav items.
+   4. The main-header__inner stays flex-row on all sizes so logo and
+      hamburger are always on the same line.
+──────────────────────────────────────────────────────────────────── */
+
+/* ── Desktop nav hidden below 1200px, hamburger appears ── */
+@media (max-width: 1199px) {
+
+  /* Hide the main nav links */
+  .main-header__nav,
+  .main-header .main-menu {
+    display: none !important;
+  }
+
+  /* Keep the header inner as flex row: logo left, actions right */
+  .main-header__inner {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+    padding: 12px 0 !important;
+  }
+
+  /* Logo — always visible, never hidden */
+  .main-header__logo,
+  .mobile-nav__logo {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .main-header__logo img,
+  .mobile-nav__logo img {
+    max-height: 60px !important;
+    width: auto !important;
+    display: block !important;
+    object-fit: contain !important;
+  }
+
+  /* Right side actions: hamburger + search + donate */
+  .main-header__right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Hamburger button — properly sized, centred, always visible */
+  .mobile-nav__btn,
+  .mobile-nav__toggler {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 36px !important;
+    height: 32px !important;
+    cursor: pointer !important;
+    background: none !important;
+    border: none !important;
+    padding: 4px !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+    gap: 0 !important;
+  }
+
+  /* The three bars */
+  .mobile-nav__btn span,
+  .mobile-nav__toggler span {
+    display: block !important;
+    width: 22px !important;
+    height: 2px !important;
+    background-color: var(--p873-navy) !important;
+    border-radius: 2px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    margin: 3px auto !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Donate button — smaller on mobile */
+  .main-header__btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 10px 18px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Hide search on small mobile to save space */
+  @media (max-width: 575px) {
+    .main-header__search { display: none !important; }
+    .main-header__btn { padding: 9px 14px !important; font-size: 12px !important; }
+  }
+}
+
+/* Active hamburger → X */
+.mobile-nav__btn.active span:nth-child(1),
+.mobile-nav__toggler.active span:nth-child(1) {
+  transform: rotate(45deg) translate(0, 8px) !important;
+}
+.mobile-nav__btn.active span:nth-child(2),
+.mobile-nav__toggler.active span:nth-child(2) {
+  opacity: 0 !important;
+}
+.mobile-nav__btn.active span:nth-child(3),
+.mobile-nav__toggler.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(0, -8px) !important;
+}
+
+/* ── Mobile Nav Wrapper (slide-in drawer) ── */
+.mobile-nav__wrapper {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 99999 !important;
+  transform: translateX(-100%) !important;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.mobile-nav__wrapper.active {
+  transform: translateX(0) !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+/* Overlay behind the panel */
+.mobile-nav__overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background-color: rgba(12, 34, 68, 0.65) !important;
+  backdrop-filter: blur(3px) !important;
+  cursor: pointer !important;
+}
+
+/* The slide-in panel itself */
+.mobile-nav__content {
+  position: relative !important;
+  width: 82% !important;
+  max-width: 300px !important;
+  height: 100% !important;
+  background-color: var(--p873-navy) !important;
+  overflow-y: auto !important;
+  padding: 0 0 40px !important;
+  box-shadow: 6px 0 28px rgba(0,0,0,0.25) !important;
+  -webkit-overflow-scrolling: touch !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Panel header: logo + close button row */
+.mobile-nav__content__header,
+.mobile-nav__header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 20px 20px 16px !important;
+  border-bottom: 1px solid rgba(255,255,255,0.10) !important;
+  flex-shrink: 0 !important;
+}
+
+/* Logo inside the panel — show the DARK logo on navy bg
+   (logo-dark has white/light colours that read on dark) */
+.mobile-nav__logo {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.mobile-nav__logo a {
+  display: block !important;
+}
+.mobile-nav__logo img {
+  max-height: 52px !important;
+  max-width: 160px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  /* Invert so the dark logo reads on the navy panel */
+  filter: brightness(0) invert(1) !important;
+}
+
+/* Fallback: if the logo image doesn't load, show a text brand */
+.mobile-nav__logo img[src=""],
+.mobile-nav__logo img:not([src]) {
+  display: none !important;
+}
+.mobile-nav__logo::after {
+  content: 'PSALM 873';
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.1em;
+  display: none;
+}
+.mobile-nav__logo img:not([src]) ~ *::before,
+.mobile-nav__logo:empty::after {
+  display: block !important;
+}
+
+/* Close button */
+.mobile-nav__close {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: rgba(255,255,255,0.10) !important;
+  color: #ffffff !important;
+  font-size: 18px !important;
+  cursor: pointer !important;
+  border: none !important;
+  line-height: 1 !important;
+  transition: background 0.25s, color 0.25s !important;
+  flex-shrink: 0 !important;
+}
+.mobile-nav__close:hover {
+  background: var(--p873-gold-bright) !important;
+  color: var(--p873-navy) !important;
+}
+
+/* Nav list in the panel */
+.mobile-nav__content .main-menu__list {
+  list-style: none !important;
+  padding: 8px 0 !important;
+  margin: 0 !important;
+  flex: 1 !important;
+}
+.mobile-nav__content .main-menu__list > li {
+  border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+}
+.mobile-nav__content .main-menu__list > li > a {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 15px 20px !important;
+  color: rgba(255,255,255,0.88) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: color 0.25s, background 0.25s !important;
+  letter-spacing: 0.02em !important;
+}
+.mobile-nav__content .main-menu__list > li > a:hover,
+.mobile-nav__content .main-menu__list > li.current > a {
+  color: var(--p873-gold-bright) !important;
+  background: rgba(255,255,255,0.04) !important;
+}
+
+/* Dropdown submenus */
+.mobile-nav__content .main-menu__list li ul {
+  display: none !important;
+  padding: 4px 0 8px 16px !important;
+  list-style: none !important;
+  background: rgba(0,0,0,0.12) !important;
+  border-left: 2px solid rgba(212,168,48,0.4) !important;
+  margin: 0 !important;
+}
+.mobile-nav__content .main-menu__list li ul.open {
+  display: block !important;
+  animation: slideDown 0.28s ease !important;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.mobile-nav__content .main-menu__list li ul li a {
+  display: block !important;
+  padding: 10px 20px 10px 10px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: rgba(255,255,255,0.65) !important;
+  text-decoration: none !important;
+  transition: color 0.2s !important;
+}
+.mobile-nav__content .main-menu__list li ul li a:hover {
+  color: var(--p873-gold-bright) !important;
+}
+
+/* Dropdown expand button */
+.mobile-nav__content .main-menu__list li > a > button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  background: rgba(255,255,255,0.12) !important;
+  border: none !important;
+  border-radius: 50% !important;
+  color: rgba(255,255,255,0.8) !important;
+  font-size: 11px !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.3s, background 0.3s !important;
+}
+.mobile-nav__content .main-menu__list li > a > button.expanded {
+  transform: rotate(90deg) !important;
+  background: var(--p873-gold-bright) !important;
+  color: var(--p873-navy) !important;
+}
+
+/* Contact info at the bottom of the panel */
+.mobile-nav__contact {
+  padding: 16px 20px 0 !important;
+  border-top: 1px solid rgba(255,255,255,0.10) !important;
+  margin-top: auto !important;
+  flex-shrink: 0 !important;
+}
+.mobile-nav__contact li {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  font-size: 13px !important;
+  color: rgba(255,255,255,0.65) !important;
+  margin-bottom: 10px !important;
+}
+.mobile-nav__contact li > i {
+  color: var(--p873-gold-bright) !important;
+  margin-top: 2px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Social links at the bottom */
+.mobile-nav__social {
+  display: flex !important;
+  gap: 10px !important;
+  padding: 14px 20px 0 !important;
+}
+.mobile-nav__social a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: rgba(255,255,255,0.10) !important;
+  color: rgba(255,255,255,0.75) !important;
+  font-size: 13px !important;
+  text-decoration: none !important;
+  transition: background 0.25s, color 0.25s !important;
+}
+.mobile-nav__social a:hover {
+  background: var(--p873-gold-bright) !important;
+  color: var(--p873-navy) !important;
+}
+
+/* Prevent body scroll when panel is open */
+body.mobile-menu-open { overflow: hidden !important; }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   51. TOPBAR BRAND NAME (v1.14)
+   ──────────────────────────────────────────────────────────────────
+   Content-driven, no fixed height. align-self:center keeps it
+   vertically centred in the topbar flex row at any font size.
+──────────────────────────────────────────────────────────────────── */
+
+.topbar-one__brand {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 5px;
+  text-decoration: none;
+  flex-shrink: 0;
+  margin-right: 18px;
+  line-height: 1;
+}
+
+.topbar-one__brand__psalm {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--p873-gold-bright);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.topbar-one__brand__number {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.topbar-one__brand__charities {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.70);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.topbar-one__brand:hover .topbar-one__brand__psalm,
+.topbar-one__brand:hover .topbar-one__brand__number,
+.topbar-one__brand:hover .topbar-one__brand__charities {
+  color: var(--p873-gold-bright);
+  transition: color 0.25s ease;
+}
+
+.topbar-one__brand::after {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  background-color: rgba(255, 255, 255, 0.20);
+  margin-left: 18px;
+  align-self: center;
+}
+
+@media (max-width: 991px) {
+  .topbar-one__brand__charities { display: none; }
+  .topbar-one__brand { margin-right: 12px; }
+  .topbar-one__brand::after { margin-left: 12px; }
+}
+
+@media (max-width: 575px) {
+  .topbar-one__brand { display: none; }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   Form response states
+──────────────────────────────────────────────────────────────────── */
+#formResponse.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+#formResponse.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   52. LOGO FILTER SCOPE FIX (v1.2)
+   ──────────────────────────────────────────────────────────────────
+   The brightness(0) invert(1) filter that makes the logo white
+   and readable on the dark mobile panel MUST be scoped strictly
+   to .mobile-nav__content. Without this scope, any element that
+   carries .mobile-nav__logo anywhere on the page — including the
+   main desktop header — would also have its logo inverted and
+   become invisible against the white header background.
+──────────────────────────────────────────────────────────────────── */
+
+/* ── Desktop header logo: NO filter, always its natural colours ── */
+.main-header__logo img {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+/* ── Mobile panel logo: invert ONLY when inside the slide-in panel ── */
+.mobile-nav__content .mobile-nav__logo img {
+  filter: brightness(0) invert(1) !important;
+  -webkit-filter: brightness(0) invert(1) !important;
+}
+
+/* ── Ensure the desktop logo is never hidden ── */
+.main-header__logo,
+.main-header__logo a,
+.main-header__logo img {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   52. MOBILE NAV LOGO + PANEL LOGO FIX (v1.4)
+   ──────────────────────────────────────────────────────────────────
+   ROOT CAUSE OF THE BROKEN MOBILE LOGO:
+   The old footer.php used class="logo-box" as the logo wrapper inside
+   the mobile panel. Every CSS rule here targets .mobile-nav__logo img.
+   Because the class never matched, the <img> received no sizing rules
+   and collapsed to zero width/height — invisible.
+
+   FIX: footer.php now wraps the logo in .mobile-nav__logo.
+   logo-light.png (the white version) is used — it is designed for
+   dark backgrounds, so NO filter:invert is needed or applied.
+
+   DESKTOP HEADER LOGO:
+   filter:none is locked on .main-header__logo img to guarantee that
+   no cascaded rule from any theme stylesheet can ever invert or hide
+   the dark logo on the white header background.
+──────────────────────────────────────────────────────────────────── */
+
+/* ── Desktop header logo — dark logo on white, always visible ── */
+.main-header .main-header__logo img,
+.main-header__logo img {
+  filter: none !important;
+  -webkit-filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+/* Ensure the desktop logo container itself is never hidden */
+.main-header__logo {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ── Mobile panel logo — light logo on navy, NO filter ── */
+/* logo-light.png is the white/light version of the logo.
+   It is already made for dark backgrounds. No invert needed. */
+.mobile-nav__content .mobile-nav__logo {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.mobile-nav__content .mobile-nav__logo a {
+  display: block !important;
+  line-height: 0 !important;
+}
+
+.mobile-nav__content .mobile-nav__logo img {
+  filter: none !important;
+  -webkit-filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  max-height: 56px !important;
+  width: auto !important;
+  max-width: 160px !important;
+  object-fit: contain !important;
+}
+
+/* ── Panel header row: logo left, close button right ── */
+.mobile-nav__content__header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 18px 20px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+  flex-shrink: 0 !important;
+  background-color: var(--p873-navy) !important;
+}
+
+/* ── Close button ── */
+.mobile-nav__content .mobile-nav__close {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  border: none !important;
+  line-height: 1 !important;
+  transition: background 0.25s ease, color 0.25s ease !important;
+}
+.mobile-nav__content .mobile-nav__close:hover {
+  background: var(--p873-gold-bright) !important;
+  color: var(--p873-navy) !important;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   53. MOBILE NAV — DONATE NOW CTA AT PANEL BOTTOM
+   ──────────────────────────────────────────────────────────────────
+   The Donate Now button moves from the header into the bottom of the
+   mobile nav panel on screens below 1200px.
+
+   TWO RULES achieve this:
+   1. .main-header__btn is hidden below 1200px (header button gone).
+   2. .mobile-nav__donate is shown only below 1200px (panel CTA shown).
+
+   The panel CTA fills the full panel width, gold background, navy text,
+   and sits above the contact info with a gold separator line.
+──────────────────────────────────────────────────────────────────── */
+
+/* ── Hide the header Donate Now button on mobile ── */
+@media (max-width: 1199px) {
+  .main-header__btn {
+    display: none !important;
+  }
+}
+
+/* ── Mobile Donate CTA block — hidden on desktop, shown on mobile ── */
+.mobile-nav__donate {
+  /* Hidden on desktop — only shows inside the mobile panel */
+  display: none;
+  padding: 20px 20px 0 20px;
+  border-top: 1px solid rgba(212, 168, 48, 0.25);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1199px) {
+  .mobile-nav__donate {
+    display: block !important;
+  }
+}
+
+/* The donate button itself — full width, gold, Georgia typeface */
+.mobile-nav__donate__btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  padding: 15px 20px !important;
+  background-color: var(--p873-gold-bright) !important;
+  color: var(--p873-navy) !important;
+  font-family: Georgia, 'Times New Roman', Times, serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 10px !important;
+  border: 2px solid var(--p873-gold-bright) !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.3s ease,
+              color 0.3s ease,
+              border-color 0.3s ease !important;
+}
+
+.mobile-nav__donate__btn:hover {
+  background-color: #ffffff !important;
+  color: var(--p873-navy) !important;
+  border-color: #ffffff !important;
+}
+
+.mobile-nav__donate__btn i {
+  font-size: 14px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Responsive: slightly smaller padding on very small phones */
+@media (max-width: 400px) {
+  .mobile-nav__donate__btn {
+    padding: 13px 16px !important;
+    font-size: 14px !important;
+  }
+}
