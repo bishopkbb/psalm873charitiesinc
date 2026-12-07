@@ -255,7 +255,7 @@ $root = $root ?? '';
                 <div class="mobile-nav__logo">
                     <a href="<?= $root ?>index.php"
                        aria-label="Psalm 873 Charities Inc. — Home">
-                        <img src="<?= $root ?>assets/images/logo-light.png"
+                        <img src="<?= $root ?>assets/images/logo-dark-2.png"
                              alt="Psalm 873 Charities Inc."
                              width="155">
                     </a>

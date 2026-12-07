@@ -26,6 +26,7 @@ $P873_EVENTS = [
         ],
         'image'    => 'assets/images/events/event-christmas-streets.jpg',
         'hero'     => 'assets/images/events/event-christmas-streets-hero.jpg',
+        'hero_mobile' => 'assets/images/events/event-christmas-streets-poster.jpg', // optional: portrait image shown instead of 'hero' on phones
         'photos'   => [],
     ],
     1 => [

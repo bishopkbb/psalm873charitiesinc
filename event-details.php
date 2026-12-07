@@ -44,8 +44,21 @@ include 'includes/header.php';
             <div class="container">
 
                 <!-- Hero Image -->
-                <div class="event-details__image">
+                <div class="event-details__image<?= !empty($ev['hero_mobile']) ? ' event-details__image--has-mobile' : '' ?>">
+                    <?php if (!empty($ev['hero_mobile'])): ?>
+                    <style>@media (max-width: 767px) {
+                        .event-details__image--has-mobile { padding-top: 78px; }
+                        .event-details__image--has-mobile img { aspect-ratio: auto; object-fit: initial; }
+                        .event-details__image--has-mobile .event-details__hall { top: 14px; left: 0; }
+                        .event-details__image--has-mobile .event-details__date { top: 0; right: 0; border: 2px solid #F6D469; }
+                    }</style>
+                    <picture>
+                        <source media="(max-width: 767px)" srcset="<?= htmlspecialchars($ev['hero_mobile']) ?>">
+                        <img src="<?= htmlspecialchars($ev['hero']) ?>" alt="<?= htmlspecialchars($ev['title']) ?>">
+                    </picture>
+                    <?php else: ?>
                     <img src="<?= htmlspecialchars($ev['hero']) ?>" alt="<?= htmlspecialchars($ev['title']) ?>">
+                    <?php endif; ?>
                     <div class="event-details__hall"><?= $isUpcoming ? 'Upcoming Event' : 'Past Event' ?></div>
                     <div class="event-details__date">
                         <span><?= date('j', $ts) ?></span>

@@ -108,16 +108,19 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                          "dots": true,
                          "autoplay": true,
                          "responsive": {
-                             "0":   { "items": 1, "autoWidth": false, "margin": 15, "dots": true },
-                             "992": { "items": 3, "autoWidth": true,  "margin": 30, "dots": false }
+                             "0":   { "items": 1, "autoWidth": false, "margin": 15, "dots": true, "autoHeight": true },
+                             "992": { "items": 3, "autoWidth": true,  "margin": 30, "dots": false, "autoHeight": false }
                          }
                      }'>
 
                     <div class="item">
                         <div class="main-slider-four__image">
-                            <a href="event-details.php?id=4" aria-label="Compassion Hits the Streets - 24 December 2026, 12 Noon">
-                                <img width="1046" height="486" class="main-slider-four__image__el main-slider-four__image__el--wide" src="assets/images/main-slider/main-slider-christmas.jpg"
-                                     alt="Compassion Hits the Streets - Downtown Denver, December 24th 2026, 12 Noon">
+                            <a href="event-details.php?id=4" style="display:block" aria-label="Compassion Hits the Streets - 24 December 2026, 12 Noon">
+                                <picture style="display:block">
+                                    <source media="(max-width: 991px)" srcset="assets/images/main-slider/main-slider-christmas-mobile.jpg">
+                                    <img width="1046" height="486" class="main-slider-four__image__el main-slider-four__image__el--wide" src="assets/images/main-slider/main-slider-christmas.jpg"
+                                         alt="Compassion Hits the Streets - Downtown Denver, December 24th 2026, 12 Noon">
+                                </picture>
                             </a>
                         </div>
                     </div>
@@ -135,8 +138,11 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                     </div>
                     <div class="item">
                         <div class="main-slider-four__image">
-                            <img width="1046" height="486" class="main-slider-four__image__el main-slider-four__image__el--wide" src="assets/images/main-slider/main-slider-panel.jpg"
-                                 alt="Psalm 873 community gathering">
+                            <picture style="display:block">
+                                <source media="(max-width: 991px)" srcset="assets/images/main-slider/main-slider-panel-mobile.jpg">
+                                <img width="1046" height="486" class="main-slider-four__image__el main-slider-four__image__el--wide" src="assets/images/main-slider/main-slider-panel.jpg"
+                                     alt="Psalm 873 community gathering">
+                            </picture>
                         </div>
                     </div>
 

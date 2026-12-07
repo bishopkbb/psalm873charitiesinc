@@ -2242,7 +2242,11 @@ body.mobile-menu-open { overflow: hidden !important; }
   align-items: center !important;
   flex-shrink: 0 !important;
   margin: 0 !important;
-  padding: 0 !important;
+  /* white card behind the original logo, same treatment as the footer logo */
+  background-color: #ffffff !important;
+  border-radius: 14px !important;
+  padding: 10px 14px !important;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.18) !important;
 }
 
 .mobile-nav__content .mobile-nav__logo a {
@@ -2256,9 +2260,9 @@ body.mobile-menu-open { overflow: hidden !important; }
   opacity: 1 !important;
   visibility: visible !important;
   display: block !important;
-  max-height: 56px !important;
+  max-height: 60px !important;
   width: auto !important;
-  max-width: 160px !important;
+  max-width: 170px !important;
   object-fit: contain !important;
 }
 
@@ -2413,3 +2417,11 @@ body.mobile-menu-open { overflow: hidden !important; }
 }
 .main-slider-four__carousel.owl-carousel .owl-dots { text-align: center; margin-top: 16px; }
 @media (min-width: 992px) { .main-slider-four__carousel.owl-carousel .owl-dots { display: none; } }
+
+/* Mobile menu open: hide the header hamburger (it morphs into a second X) so the
+   only close button is the X inside the menu panel. The body gets .mobile-menu-open
+   from the template JS whenever the panel is expanded. */
+body.mobile-menu-open .main-header .mobile-nav__btn {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
