@@ -75,7 +75,7 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
 
                     <div class="col-lg-6 wow fadeInLeft" data-wow-duration="1500ms">
                         <div class="about-four__image">
-                            <img src="assets/images/about/about-4-1.png"
+                            <img width="541" height="640" style="max-width:100%;height:auto" src="assets/images/about/about-who-we-are.jpg"
                                  alt="Psalm 873 Charities community work">
                             <div class="about-four__experience">
                                 <h3 class="about-four__experience__year">Psalm <br>87:3</h3>
@@ -142,7 +142,7 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
 
                     <div class="col-lg-6 wow fadeInLeft" data-wow-duration="1500ms">
                         <div class="story-one__image">
-                            <img src="assets/images/story/story-1-1.png"
+                            <img width="571" height="446" style="max-width:100%;height:auto" src="assets/images/story/story-founding.jpg"
                                  alt="Psalm 873 Charities founding story">
                         </div>
                     </div>
@@ -405,7 +405,7 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                             <div class="col-lg-6 wow fadeInLeft" data-wow-duration="1500ms">
                                 <div class="sec-title sec-title--two">
                                     <div class="sec-title__top">
-                                        <img src="assets/images/resources/about-info-3-1.png" alt="our impact">
+                                        <img src="assets/images/shapes/sec-title-s-1-2.png" alt="our impact">
                                         <h6 class="sec-title__tagline">Our Progress</h6>
                                     </div>
                                     <h3 class="sec-title__title">
@@ -417,7 +417,7 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                             </div>
                             <div class="col-lg-6 wow fadeInRight" data-wow-duration="1500ms">
                                 <div class="about-info-three__image">
-                                    <img src="assets/images/resources/about-info-3-1.jpg"
+                                    <img width="516" height="254" style="max-width:100%;height:auto" src="assets/images/resources/our-progress-about.jpg"
                                          alt="Psalm 873 impact story">
                                 </div>
                             </div>
@@ -520,8 +520,8 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                             <div class="team-two__card__info">
                                 <div class="team-two__card__social">
                                     <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                                 </div>
                                 <h4 class="team-two__card__name">Dr. Elizabeth Adebayo</h4>
                                 <p class="team-two__card__designation">Founder &amp; Executive Director</p>
@@ -539,8 +539,8 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                             <div class="team-two__card__info">
                                 <div class="team-two__card__social">
                                     <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                                 </div>
                                 <h4 class="team-two__card__name">Rev. Michael Okonkwo</h4>
                                 <p class="team-two__card__designation">Director of Programmes</p>
@@ -558,8 +558,8 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                             <div class="team-two__card__info">
                                 <div class="team-two__card__social">
                                     <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                                 </div>
                                 <h4 class="team-two__card__name">Grace Nwosu</h4>
                                 <p class="team-two__card__designation">Head of Community Development</p>
@@ -577,8 +577,8 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                             <div class="team-two__card__info">
                                 <div class="team-two__card__social">
                                     <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                                 </div>
                                 <h4 class="team-two__card__name">David Chukwu</h4>
                                 <p class="team-two__card__designation">Finance &amp; Operations Lead</p>
@@ -596,8 +596,8 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                             <div class="team-two__card__info">
                                 <div class="team-two__card__social">
                                     <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                                 </div>
                                 <h4 class="team-two__card__name">Sarah Ibrahim</h4>
                                 <p class="team-two__card__designation">Head of Discipleship</p>
@@ -615,8 +615,8 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                             <div class="team-two__card__info">
                                 <div class="team-two__card__social">
                                     <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                                 </div>
                                 <h4 class="team-two__card__name">James Okafor</h4>
                                 <p class="team-two__card__designation">Volunteer Coordinator</p>

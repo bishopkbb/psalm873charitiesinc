@@ -99,32 +99,44 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                             cleenhearts-owl__carousel--basic-nav
                             owl-carousel owl-theme"
                      data-owl-options='{
-                         "items": 3,
-                         "margin": 30,
+                         "items": 1,
+                         "margin": 15,
                          "loop": true,
-                         "autoWidth": true,
+                         "autoWidth": false,
                          "smartSpeed": 700,
                          "nav": false,
-                         "dots": false,
-                         "autoplay": true
+                         "dots": true,
+                         "autoplay": true,
+                         "responsive": {
+                             "0":   { "items": 1, "autoWidth": false, "margin": 15, "dots": true },
+                             "992": { "items": 3, "autoWidth": true,  "margin": 30, "dots": false }
+                         }
                      }'>
 
                     <div class="item">
                         <div class="main-slider-four__image">
-                            <img src="assets/images/main-slider/main-slider-4-1.png"
-                                 alt="Psalm 873 community gathering">
+                            <a href="event-details.php?id=4" aria-label="Compassion Hits the Streets - 24 December 2026, 12 Noon">
+                                <img width="1046" height="486" class="main-slider-four__image__el main-slider-four__image__el--wide" src="assets/images/main-slider/main-slider-christmas.jpg"
+                                     alt="Compassion Hits the Streets - Downtown Denver, December 24th 2026, 12 Noon">
+                            </a>
                         </div>
                     </div>
                     <div class="item">
                         <div class="main-slider-four__image">
-                            <img src="assets/images/main-slider/main-slider-4-2.png"
+                            <img width="371" height="486" class="main-slider-four__image__el" src="assets/images/main-slider/main-slider-4-2.jpg"
                                  alt="Psalm 873 education programme">
                         </div>
                     </div>
                     <div class="item">
                         <div class="main-slider-four__image">
-                            <img src="assets/images/main-slider/main-slider-4-3.png"
+                            <img width="371" height="486" class="main-slider-four__image__el" src="assets/images/main-slider/main-slider-4-3.jpg"
                                  alt="Psalm 873 healthcare and faith outreach">
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="main-slider-four__image">
+                            <img width="1046" height="486" class="main-slider-four__image__el main-slider-four__image__el--wide" src="assets/images/main-slider/main-slider-panel.jpg"
+                                 alt="Psalm 873 community gathering">
                         </div>
                     </div>
 
@@ -168,7 +180,7 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                     </div><!-- /.main-slider-four__content__left -->
 
                     <!-- Right: Circular rotating text with SVG play button -->
-                    <a href="https://www.youtube.com/watch?v=REPLACE_WITH_ACTUAL_VIDEO"
+                    <a href="https://drive.google.com/file/d/1UHAj_i1-nLdy-nVOTN9VX2AyEECFvd1t/preview"
                        class="main-slider-four__circle-text circle-text video-popup"
                        aria-label="Watch our mission video">
                         <span class="circle-text__logo"><?= $svg_play ?></span>
@@ -292,7 +304,7 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
 
                     <div class="col-lg-6 wow fadeInLeft" data-wow-duration="1500ms">
                         <div class="about-four__image">
-                            <img src="assets/images/about/about-4-1.png"
+                            <img width="541" height="640" style="max-width:100%;height:auto" src="assets/images/about/about-who-we-are.jpg"
                                  alt="Psalm 873 Charities community work">
                             <div class="about-four__experience">
                                 <h3 class="about-four__experience__year">Psalm <br>87:3</h3>
@@ -373,7 +385,7 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                         </div>
                         <div class="col-lg-6 wow fadeInRight" data-wow-duration="1500ms">
                             <div class="service-three__image">
-                                <img src="assets/images/services/service-3-1.png"
+                                <img width="571" height="196" style="max-width:100%;height:auto" src="assets/images/services/service-programs.jpg"
                                      alt="Psalm 873 programme in action">
                             </div>
                         </div>
@@ -505,8 +517,8 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
             <div class="container">
 
                 <div class="how-work-one__content">
-                    <a href="https://www.youtube.com/watch?v=REPLACE_WITH_ACTUAL_VIDEO"
-                       class="how-work-one__play" aria-label="Watch how we work">
+                    <a href="https://drive.google.com/file/d/1d8VqNsR69ZIuZPY7JbYByBhmGXie2h2A/preview"
+                       class="how-work-one__play video-popup" aria-label="Watch how we work">
                         <!-- SVG replaces broken icon-play -->
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
                         <span></span><span></span><span></span><span></span>
@@ -599,7 +611,7 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                             </div>
                             <div class="col-lg-6 wow fadeInRight" data-wow-duration="1500ms">
                                 <div class="about-info-three__image">
-                                    <img src="assets/images/resources/about-info-3-1.png"
+                                    <img width="516" height="254" style="max-width:100%;height:auto" src="assets/images/resources/our-progress.jpg"
                                          alt="Psalm 873 impact story">
                                 </div>
                             </div>
@@ -700,32 +712,18 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                     <!-- Cause 1 -->
                     <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="0ms">
                         <div class="donation-card-four">
-                            <a href="donate.php?cause=leadership" class="donation-card-four__image">
-                                <img src="assets/images/donations/donation-4-1.png" alt="Leadership &amp; Empowerment Fund">
-                                <div class="donation-card-four__category">Leadership</div>
+                            <a href="event-details.php?id=1" class="donation-card-four__image">
+                                <img width="371" height="238" style="max-width:100%;height:auto" src="assets/images/donations/donation-4-1.png" alt="Bible Quiz &amp; Prize Presentation">
+                                <div class="donation-card-four__category">Education</div>
                             </a>
                             <div class="donation-card-four__content">
                                 <div class="donation-card-four__show">
-                                    <h3 class="donation-card-four__title"><a href="donate.php?cause=leadership">Leadership &amp; Empowerment Fund</a></h3>
-                                    <p class="donation-card-four__text">Funding leadership formation programmes, workshops and retreats that raise up individuals to lead with character and serve with honour.</p>
-                                    <div class="donation-card-four__progress">
-                                        <div class="progress-box"><div class="progress-box__bar"><div class="progress-box__number count-text">72%</div><div class="progress-box__bar__inner count-bar" data-percent="72%"></div></div></div>
-                                        <div class="donation-card-four__progress__bottom">
-                                            <!--      <h5 class="donation-card-four__progress__title">Raised $<span>36,000</span></h5>
-                                            <h5 class="donation-card-four__progress__title">Goal $<span>50,000</span></h5> -->
-                                        </div>
-                                    </div>
+                                    <h3 class="donation-card-four__title"><a href="event-details.php?id=1">Bible Quiz &amp; Prize Presentation</a></h3>
+                                    <p class="donation-card-four__text">On 15 August 2026, we celebrated the winners of the WAMI TNN Bible Quiz Competition with cash prizes and Psalm 873 gift bags, encouraging young people to know and love God&rsquo;s Word.</p>
                                 </div>
                                 <div class="donation-card-four__hover">
-                                    <h3 class="donation-card-four__title"><a href="donate.php?cause=leadership">Leadership &amp; Empowerment Fund</a></h3>
-                                    <a href="partner.php?cause=leadership" class="donation-card-four__btn cleenhearts-btn-two">Partner</a>
-                                    <div class="donation-card-four__progress">
-                                        <div class="progress-box"><div class="progress-box__bar"><div class="progress-box__number count-text">72%</div><div class="progress-box__bar__inner count-bar" data-percent="72%"></div></div></div>
-                                        <div class="donation-card-four__progress__bottom">
-                                            <!--      <h5 class="donation-card-four__progress__title">Raised $<span>36,000</span></h5>
-                                            <h5 class="donation-card-four__progress__title">Goal $<span>50,000</span></h5> -->
-                                        </div>
-                                    </div>
+                                    <h3 class="donation-card-four__title"><a href="event-details.php?id=1">Bible Quiz &amp; Prize Presentation</a></h3>
+                                    <a href="event-details.php?id=1" class="donation-card-four__btn cleenhearts-btn-two">View Details</a>
                                 </div>
                             </div>
                         </div>
@@ -734,32 +732,18 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                     <!-- Cause 2 -->
                     <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="100ms">
                         <div class="donation-card-four">
-                            <a href="donate.php?cause=mentorship" class="donation-card-four__image">
-                                <img src="assets/images/donations/donation-4-2.png" alt="Mentorship &amp; Career Programme">
-                                <div class="donation-card-four__category">Mentorship</div>
+                            <a href="event-details.php?id=3" class="donation-card-four__image">
+                                <img width="371" height="238" style="max-width:100%;height:auto" src="assets/images/donations/donation-mentorship.jpg" alt="Caring for Children at Jesus Christ Mission Orphanage">
+                                <div class="donation-card-four__category">Outreach</div>
                             </a>
                             <div class="donation-card-four__content">
                                 <div class="donation-card-four__show">
-                                    <h3 class="donation-card-four__title"><a href="donate.php?cause=mentorship">Mentorship &amp; Career Programme</a></h3>
-                                    <p class="donation-card-four__text">Connecting young people with mentors and career pathways that reflect the dignity and purpose God has declared over their lives.</p>
-                                    <div class="donation-card-four__progress">
-                                        <div class="progress-box"><div class="progress-box__bar"><div class="progress-box__number count-text">58%</div><div class="progress-box__bar__inner count-bar" data-percent="58%"></div></div></div>
-                                        <div class="donation-card-four__progress__bottom">
-                                            <!-- <h5 class="donation-card-four__progress__title">Raised $<span>29,000</span></h5>
-                                            <h5 class="donation-card-four__progress__title">Goal $<span>50,000</span></h5> -->
-                                        </div>
-                                    </div>
+                                    <h3 class="donation-card-four__title"><a href="event-details.php?id=3">Caring for Children at the Orphanage</a></h3>
+                                    <p class="donation-card-four__text">On 5 September 2026, our team spent the day with the children at Jesus Christ Mission Orphanage, sharing gifts, laughter and encouragement.</p>
                                 </div>
                                 <div class="donation-card-four__hover">
-                                    <h3 class="donation-card-four__title"><a href="partner.php?cause=mentorship">Mentorship &amp; Career Programme</a></h3>
-                                    <a href="partner.php?cause=mentorship" class="donation-card-four__btn cleenhearts-btn-two">Partner</a>
-                                    <div class="donation-card-four__progress">
-                                        <div class="progress-box"><div class="progress-box__bar"><div class="progress-box__number count-text">58%</div><div class="progress-box__bar__inner count-bar" data-percent="58%"></div></div></div>
-                                        <div class="donation-card-four__progress__bottom">
-                                            <!--  <h5 class="donation-card-four__progress__title">Raised $<span>29,000</span></h5>
-                                            <h5 class="donation-card-four__progress__title">Goal $<span>50,000</span></h5> -->
-                                        </div>
-                                    </div>
+                                    <h3 class="donation-card-four__title"><a href="event-details.php?id=3">Caring for Children at the Orphanage</a></h3>
+                                    <a href="event-details.php?id=3" class="donation-card-four__btn cleenhearts-btn-two">View Details</a>
                                 </div>
                             </div>
                         </div>
@@ -768,32 +752,18 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                     <!-- Cause 3 -->
                     <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="200ms">
                         <div class="donation-card-four">
-                            <a href="donate.php?cause=relief" class="donation-card-four__image">
-                                <img src="assets/images/donations/donation-4-3.png" alt="Relief Material Drive">
+                            <a href="event-details.php?id=3" class="donation-card-four__image">
+                                <img width="371" height="238" style="max-width:100%;height:auto" src="assets/images/donations/donation-relief.jpg" alt="Food &amp; Relief Item Distribution">
                                 <div class="donation-card-four__category">Relief</div>
                             </a>
                             <div class="donation-card-four__content">
                                 <div class="donation-card-four__show">
-                                    <h3 class="donation-card-four__title"><a href="donate.php?cause=relief">Community Relief Material Drive</a></h3>
-                                    <p class="donation-card-four__text">Providing food, clothing and essential supplies to families and individuals in acute need honouring every life with practical, tangible love.</p>
-                                    <div class="donation-card-four__progress">
-                                        <div class="progress-box"><div class="progress-box__bar"><div class="progress-box__number count-text">80%</div><div class="progress-box__bar__inner count-bar" data-percent="80%"></div></div></div>
-                                        <div class="donation-card-four__progress__bottom">
-                                           <!-- <h5 class="donation-card-four__progress__title">Raised $<span>40,000</span></h5>
-                                            <h5 class="donation-card-four__progress__title">Goal $<span>50,000</span></h5> -->
-                                        </div>
-                                    </div>
+                                    <h3 class="donation-card-four__title"><a href="event-details.php?id=3">Food &amp; Relief Item Distribution</a></h3>
+                                    <p class="donation-card-four__text">Alongside our September outreach, we delivered food and essential supplies to Jesus Christ Mission Orphanage, meeting everyday needs with practical, tangible support.</p>
                                 </div>
                                 <div class="donation-card-four__hover">
-                                    <h3 class="donation-card-four__title"><a href="donate.php?cause=relief">Community Relief Material Drive</a></h3>
-                                    <a href="donate.php?cause=relief" class="donation-card-four__btn cleenhearts-btn-two">Donate</a>
-                                    <div class="donation-card-four__progress">
-                                        <div class="progress-box"><div class="progress-box__bar"><div class="progress-box__number count-text">80%</div><div class="progress-box__bar__inner count-bar" data-percent="80%"></div></div></div>
-                                        <div class="donation-card-four__progress__bottom">
-                                            <!-- <h5 class="donation-card-four__progress__title">Raised $<span>40,000</span></h5>
-                                            <h5 class="donation-card-four__progress__title">Goal $<span>50,000</span></h5> -->
-                                        </div>
-                                    </div>
+                                    <h3 class="donation-card-four__title"><a href="event-details.php?id=3">Food &amp; Relief Item Distribution</a></h3>
+                                    <a href="event-details.php?id=3" class="donation-card-four__btn cleenhearts-btn-two">View Details</a>
                                 </div>
                             </div>
                         </div>
@@ -932,10 +902,10 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                     <div class="col-lg-6 wow fadeInLeft" data-wow-duration="1500ms">
                         <div class="faq-two__image">
                             <div class="faq-two__image__inner">
-                                <img src="assets/images/faq/faq-2-1.png" alt="Psalm 873 community work">
+                                <img width="273" height="498" style="max-width:100%;height:auto" src="assets/images/faq/faq-outreach-1.jpg" alt="Psalm 873 community work">
                             </div>
                             <div class="faq-two__image__inner">
-                                <img src="assets/images/faq/faq-2-2.png" alt="Psalm 873 outreach team">
+                                <img width="273" height="498" style="max-width:100%;height:auto" src="assets/images/faq/faq-outreach-2.jpg" alt="Psalm 873 outreach team">
                             </div>
                             <div class="faq-two__image__border"></div>
                         </div>
@@ -1026,20 +996,43 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                     <div class="item">
                         <div class="blog-card-five">
                             <div class="blog-card-five__image">
-                                <img src="assets/images/blog/blog-4-1.png" alt="New Leadership Cohort Graduates Across Three Cities">
-                                <a href="blog-details.php?id=1" class="blog-card-five__image__link"><span class="sr-only">New Leadership Cohort Graduates Across Three Cities</span></a>
+                                <img width="340" height="280" style="max-width:100%;height:auto" src="assets/images/events/event-christmas-streets.jpg" alt="Compassion Hits the Streets">
+                                <a href="event-details.php?id=4" class="blog-card-five__image__link"><span class="sr-only">Compassion Hits the Streets</span></a>
+                            </div>
+                            <div class="blog-card-five__content">
+                                <ul class="blog-card-five__meta list-unstyled">
+                                    <li><a href="#">Upcoming Event</a></li>
+                                    <li><a href="events-grid.php">Outreach</a></li>
+                                </ul>
+                                <h3 class="blog-card-five__title"><a href="event-details.php?id=4">Compassion Hits the Streets</a></h3>
+                                <div class="blog-card-five__inner">
+                                    <a href="event-details.php?id=4" class="blog-card-five__btn" aria-label="Read more"><span class="icon-duble-arrow"></span></a>
+                                    <div class="blog-card-five__date">
+                                        <span class="blog-card-five__date__day">24</span>
+                                        <span class="blog-card-five__date__month">Dec</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="blog-card-five">
+                            <div class="blog-card-five__image">
+                                <img width="340" height="280" style="max-width:100%;height:auto" src="assets/images/events/event-quiz.jpg" alt="Bible Quiz &amp; Prize Presentation">
+                                <a href="event-details.php?id=1" class="blog-card-five__image__link"><span class="sr-only">Bible Quiz &amp; Prize Presentation</span></a>
                             </div>
                             <div class="blog-card-five__content">
                                 <ul class="blog-card-five__meta list-unstyled">
                                     <li><a href="#">by Psalm 873 Team</a></li>
-                                    <li><a href="#">Leadership</a></li>
+                                    <li><a href="events-grid.php">Education</a></li>
                                 </ul>
-                                <h3 class="blog-card-five__title"><a href="blog-details.php?id=1">New Leadership Cohort Graduates Across Three Cities</a></h3>
+                                <h3 class="blog-card-five__title"><a href="event-details.php?id=1">Bible Quiz &amp; Prize Presentation</a></h3>
                                 <div class="blog-card-five__inner">
-                                    <a href="blog-details.php?id=1" class="blog-card-five__btn" aria-label="Read more"><span class="icon-duble-arrow"></span></a>
+                                    <a href="event-details.php?id=1" class="blog-card-five__btn" aria-label="Read more"><span class="icon-duble-arrow"></span></a>
                                     <div class="blog-card-five__date">
                                         <span class="blog-card-five__date__day">15</span>
-                                        <span class="blog-card-five__date__month">Mar</span>
+                                        <span class="blog-card-five__date__month">Aug</span>
                                     </div>
                                 </div>
                             </div>
@@ -1049,20 +1042,20 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                     <div class="item">
                         <div class="blog-card-five">
                             <div class="blog-card-five__image">
-                                <img src="assets/images/blog/blog-4-3.png" alt="Mentorship Programme Pairs 80 Young People with Experienced Leaders">
-                                <a href="blog-details.php?id=2" class="blog-card-five__image__link"><span class="sr-only">Mentorship Programme Pairs 80 Young People with Experienced Leaders</span></a>
+                                <img width="340" height="280" style="max-width:100%;height:auto" src="assets/images/events/event-school.jpg" alt="Ronk New Age School Giveback">
+                                <a href="event-details.php?id=2" class="blog-card-five__image__link"><span class="sr-only">Ronk New Age School Giveback</span></a>
                             </div>
                             <div class="blog-card-five__content">
                                 <ul class="blog-card-five__meta list-unstyled">
                                     <li><a href="#">by Psalm 873 Team</a></li>
-                                    <li><a href="#">Mentorship</a></li>
+                                    <li><a href="events-grid.php">Outreach</a></li>
                                 </ul>
-                                <h3 class="blog-card-five__title"><a href="blog-details.php?id=2">Mentorship Programme Pairs 80 Young People with Experienced Leaders</a></h3>
+                                <h3 class="blog-card-five__title"><a href="event-details.php?id=2">Ronk New Age School Giveback</a></h3>
                                 <div class="blog-card-five__inner">
-                                    <a href="blog-details.php?id=2" class="blog-card-five__btn" aria-label="Read more"><span class="icon-duble-arrow"></span></a>
+                                    <a href="event-details.php?id=2" class="blog-card-five__btn" aria-label="Read more"><span class="icon-duble-arrow"></span></a>
                                     <div class="blog-card-five__date">
-                                        <span class="blog-card-five__date__day">02</span>
-                                        <span class="blog-card-five__date__month">Apr</span>
+                                        <span class="blog-card-five__date__day">18</span>
+                                        <span class="blog-card-five__date__month">Aug</span>
                                     </div>
                                 </div>
                             </div>
@@ -1072,27 +1065,27 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                     <div class="item">
                         <div class="blog-card-five">
                             <div class="blog-card-five__image">
-                                <img src="assets/images/blog/blog-4-2.png" alt="Relief Material Drive Reaches Over 500 Families This Quarter">
-                                <a href="blog-details.php?id=3" class="blog-card-five__image__link"><span class="sr-only">Relief Material Drive Reaches Over 500 Families This Quarter</span></a>
+                                <img width="340" height="280" style="max-width:100%;height:auto" src="assets/images/events/event-orphanage.jpg" alt="Jesus Christ Mission Orphanage Outreach">
+                                <a href="event-details.php?id=3" class="blog-card-five__image__link"><span class="sr-only">Jesus Christ Mission Orphanage Outreach</span></a>
                             </div>
                             <div class="blog-card-five__content">
                                 <ul class="blog-card-five__meta list-unstyled">
                                     <li><a href="#">by Psalm 873 Team</a></li>
-                                    <li><a href="#">Relief</a></li>
+                                    <li><a href="events-grid.php">Outreach</a></li>
                                 </ul>
-                                <h3 class="blog-card-five__title"><a href="blog-details.php?id=3">Relief Material Drive Reaches Over 500 Families This Quarter</a></h3>
+                                <h3 class="blog-card-five__title"><a href="event-details.php?id=3">Jesus Christ Mission Orphanage Outreach</a></h3>
                                 <div class="blog-card-five__inner">
-                                    <a href="blog-details.php?id=3" class="blog-card-five__btn" aria-label="Read more"><span class="icon-duble-arrow"></span></a>
+                                    <a href="event-details.php?id=3" class="blog-card-five__btn" aria-label="Read more"><span class="icon-duble-arrow"></span></a>
                                     <div class="blog-card-five__date">
-                                        <span class="blog-card-five__date__day">07</span>
-                                        <span class="blog-card-five__date__month">Apr</span>
+                                        <span class="blog-card-five__date__day">05</span>
+                                        <span class="blog-card-five__date__month">Sep</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                </div><!-- /.blog-four__carousel -->
+                    </div><!-- /.blog-four__carousel -->
             </div><!-- /.container -->
         </section><!-- /.blog-four -->
 

@@ -2375,3 +2375,41 @@ body.mobile-menu-open { overflow: hidden !important; }
     font-size: 14px !important;
   }
 }
+
+/* Events — photos fill their slots without distortion */
+.event-card-four__image img { object-fit: cover; }
+.event-details__image img { object-fit: cover; aspect-ratio: 16 / 9; }
+/* Events grid — show the photo across the top of each card instead of a thin side strip */
+@media (min-width: 992px) {
+  .events-grid .event-card-four { display: block; padding: 20px; }
+  .events-grid .event-card-four__image { width: 100%; height: 260px; }
+  .events-grid .event-card-four__image img { width: 100%; height: 100%; object-fit: cover; }
+  .events-grid .event-card-four__content { padding: 20px 0 0 0; }
+  /* same layout for the calendar page's "This Month's Highlights" */
+  .events-calendar-section .event-card-four { display: block; padding: 20px; }
+  .events-calendar-section .event-card-four__image { width: 100%; height: 260px; }
+  .events-calendar-section .event-card-four__image img { width: 100%; height: 100%; object-fit: cover; }
+  .events-calendar-section .event-card-four__content { padding: 20px 0 0 0; }
+}
+
+/* Hero slider — one full-width slide on phones/tablets so the whole photo
+   is visible; the original "peek" layout (big + two partial side images)
+   only kicks in from tablets-landscape/desktop up.
+   (Selectors here must out-rank owl-carousel's own ".owl-carousel .owl-item img{width:100%}" rule.) */
+.main-slider-four__carousel .owl-item .main-slider-four__image__el {
+    width: 100% !important;
+    max-width: 100%;
+    height: auto !important;
+}
+@media (min-width: 992px) {
+    .main-slider-four__carousel .owl-item .main-slider-four__image__el--wide {
+        width: 1046px !important;
+        max-width: 1046px;
+    }
+    .main-slider-four__carousel .owl-item .main-slider-four__image__el:not(.main-slider-four__image__el--wide) {
+        width: 371px !important;
+        max-width: 371px;
+    }
+}
+.main-slider-four__carousel.owl-carousel .owl-dots { text-align: center; margin-top: 16px; }
+@media (min-width: 992px) { .main-slider-four__carousel.owl-carousel .owl-dots { display: none; } }

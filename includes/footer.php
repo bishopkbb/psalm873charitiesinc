@@ -68,9 +68,9 @@ $root = $root ?? '';
                                     <div class="footer-four__info__icon">
                                         <span class="icon-envelope"></span>
                                     </div>
-                                    <a href="mailto:info@psalm873charities.org"
+                                    <a href="mailto:info@psalm873charitiesinc.org"
                                        class="footer-four__info__text">
-                                        info@psalm873charities.org
+                                        info@psalm873charitiesinc.org
                                     </a>
                                 </div>
 
@@ -126,27 +126,27 @@ $root = $root ?? '';
                                 <p class="footer-widget__subscribe__text">
                                     Receive updates on our programmes, events and impact stories.
                                 </p>
-                                <form action="#"
-                                      class="footer-widget__subscribe__form mc-form"
-                                      data-url="MAILCHIMP_FORM_URL">
+                                <form action="mail-handler.php"
+                                      method="post"
+                                      class="footer-widget__subscribe__form p873-ajax-form"
+                                      id="footerNewsletterForm"
+                                      novalidate
+                                      data-no-mailchimp="true">
+                                    <input type="hidden" name="form_type" value="Newsletter">
+                                    <input type="hidden" name="source"    value="Footer">
                                     <div class="footer-widget__subscribe__form__inner">
                                         <input type="email"
-                                               name="EMAIL"
+                                               name="email"
                                                id="footer-subscribe"
                                                placeholder="Your email address"
                                                aria-label="Email address for newsletter">
-                                        <button type="submit" aria-label="Subscribe">
-                                            <span class="icon-paper-plane"></span>
+                                        <button type="submit" aria-label="Subscribe" id="footerNewsletterBtn">
+                                            <span class="p873-btn-icon"><span class="icon-paper-plane"></span></span>
+                                            <span class="p873-btn-spinner" style="display:none;">&#8230;</span>
                                         </button>
                                     </div>
-                                 <!--   <div class="footer-widget__subscribe__checkbox">
-                                        <input type="checkbox" id="footer-terms">
-                                        <label for="footer-terms">
-                                            I accept the terms &amp; conditions
-                                        </label>
-                                    </div> -->
                                 </form>
-                                <div class="mc-form__response"></div>
+                                <div id="footerNewsletterResponse" style="display:none; margin-top:10px; font-size:13px; padding:8px 12px; border-radius:6px;"></div>
                             </div>
                         </div>
                     </div>
@@ -206,21 +206,17 @@ $root = $root ?? '';
                             </span>
                         </p>
                         <div class="footer-four__social">
-                            <a href="https://facebook.com/" aria-label="Facebook">
+                            <a href="https://www.facebook.com/share/197Jb1spKN/?mibextid=wwXIfr" aria-label="Facebook">
                                 <i class="fab fa-facebook-f" aria-hidden="true"></i>
                                 <span class="sr-only">Facebook</span>
                             </a>
-                            <a href="https://twitter.com/" aria-label="Twitter">
-                                <i class="fab fa-twitter" aria-hidden="true"></i>
-                                <span class="sr-only">Twitter</span>
+                            <a href="https://www.tiktok.com/@psalm873charities?_r=1&amp;_t=ZS-9A0DL438AmS" aria-label="TikTok">
+                                <i class="fab fa-tiktok" aria-hidden="true"></i>
+                                <span class="sr-only">TikTok</span>
                             </a>
-                            <a href="https://linkedin.com/" aria-label="LinkedIn">
-                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                                <span class="sr-only">LinkedIn</span>
-                            </a>
-                            <a href="https://youtube.com/" aria-label="YouTube">
-                                <i class="fab fa-youtube" aria-hidden="true"></i>
-                                <span class="sr-only">YouTube</span>
+                            <a href="https://www.instagram.com/psalm873charities?stkn=MTJ5Y2R5YTcxZjZlMA==" aria-label="Instagram">
+                                <i class="fab fa-instagram" aria-hidden="true"></i>
+                                <span class="sr-only">Instagram</span>
                             </a>
                         </div>
                     </div>
@@ -299,8 +295,8 @@ $root = $root ?? '';
                 </li>
                 <li>
                     <i class="fas fa-envelope" aria-hidden="true"></i>
-                    <a href="mailto:info@psalm873charities.org">
-                        info@psalm873charities.org
+                    <a href="mailto:info@psalm873charitiesinc.org">
+                        info@psalm873charitiesinc.org
                     </a>
                 </li>
                 <li>
@@ -311,21 +307,17 @@ $root = $root ?? '';
 
             <!-- ── Social icons ── -->
             <div class="mobile-nav__social">
-                <a href="https://facebook.com/" aria-label="Facebook">
+                <a href="https://www.facebook.com/share/197Jb1spKN/?mibextid=wwXIfr" aria-label="Facebook">
                     <i class="fab fa-facebook-f" aria-hidden="true"></i>
                     <span class="sr-only">Facebook</span>
                 </a>
-                <a href="https://twitter.com/" aria-label="Twitter">
-                    <i class="fab fa-twitter" aria-hidden="true"></i>
-                    <span class="sr-only">Twitter</span>
+                <a href="https://www.tiktok.com/@psalm873charities?_r=1&amp;_t=ZS-9A0DL438AmS" aria-label="TikTok">
+                    <i class="fab fa-tiktok" aria-hidden="true"></i>
+                    <span class="sr-only">TikTok</span>
                 </a>
-                <a href="https://linkedin.com/" aria-label="LinkedIn">
-                    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                    <span class="sr-only">LinkedIn</span>
-                </a>
-                <a href="https://youtube.com/" aria-label="YouTube">
-                    <i class="fab fa-youtube" aria-hidden="true"></i>
-                    <span class="sr-only">YouTube</span>
+                <a href="https://www.instagram.com/psalm873charities?stkn=MTJ5Y2R5YTcxZjZlMA==" aria-label="Instagram">
+                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                    <span class="sr-only">Instagram</span>
                 </a>
             </div><!-- /.mobile-nav__social -->
 
@@ -407,8 +399,8 @@ $root = $root ?? '';
                     <li>
                         <i class="sidebar-one__information__icon icon-envelope"></i>
                         <p class="sidebar-one__information__text">
-                            <a href="mailto:info@psalm873charities.org">
-                                info@psalm873charities.org
+                            <a href="mailto:info@psalm873charitiesinc.org">
+                                info@psalm873charitiesinc.org
                             </a>
                         </p>
                     </li>
@@ -422,21 +414,17 @@ $root = $root ?? '';
             </div>
 
             <div class="sidebar-one__socila social-link sidebar-one__item">
-                <a href="https://facebook.com/" aria-label="Facebook">
+                <a href="https://www.facebook.com/share/197Jb1spKN/?mibextid=wwXIfr" aria-label="Facebook">
                     <i class="fab fa-facebook-f" aria-hidden="true"></i>
                     <span class="sr-only">Facebook</span>
                 </a>
-                <a href="https://twitter.com/" aria-label="Twitter">
-                    <i class="fab fa-twitter" aria-hidden="true"></i>
-                    <span class="sr-only">Twitter</span>
+                <a href="https://www.tiktok.com/@psalm873charities?_r=1&amp;_t=ZS-9A0DL438AmS" aria-label="TikTok">
+                    <i class="fab fa-tiktok" aria-hidden="true"></i>
+                    <span class="sr-only">TikTok</span>
                 </a>
-                <a href="https://linkedin.com/" aria-label="LinkedIn">
-                    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                    <span class="sr-only">LinkedIn</span>
-                </a>
-                <a href="https://youtube.com/" aria-label="YouTube">
-                    <i class="fab fa-youtube" aria-hidden="true"></i>
-                    <span class="sr-only">YouTube</span>
+                <a href="https://www.instagram.com/psalm873charities?stkn=MTJ5Y2R5YTcxZjZlMA==" aria-label="Instagram">
+                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                    <span class="sr-only">Instagram</span>
                 </a>
             </div>
 
@@ -444,22 +432,29 @@ $root = $root ?? '';
                 <label class="sidebar-one__title" for="sidebar-email">
                     Newsletter Subscribe
                 </label>
-                <form action="#"
-                      class="sidebar-one__newsletter__inner mc-form"
-                      data-url="MAILCHIMP_FORM_URL">
+                <form action="mail-handler.php"
+                      method="post"
+                      class="sidebar-one__newsletter__inner p873-ajax-form"
+                      id="sidebarNewsletterForm"
+                      novalidate
+                      data-no-mailchimp="true">
+                    <input type="hidden" name="form_type" value="Newsletter">
+                    <input type="hidden" name="source"    value="Sidebar">
                     <input type="email"
-                           name="sidebar-email"
+                           name="email"
                            id="sidebar-email"
                            class="sidebar-one__newsletter__input"
                            placeholder="Your Email Address"
                            aria-label="Newsletter email">
                     <button type="submit"
                             class="sidebar-one__newsletter__btn"
-                            aria-label="Subscribe">
-                        <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                            aria-label="Subscribe"
+                            id="sidebarNewsletterBtn">
+                        <span class="p873-btn-icon"><i class="fa fa-paper-plane" aria-hidden="true"></i></span>
+                        <span class="p873-btn-spinner" style="display:none;">&#8230;</span>
                     </button>
                 </form>
-                <div class="mc-form__response"></div>
+                <div id="sidebarNewsletterResponse" style="display:none; margin-top:10px; font-size:13px; padding:8px 12px; border-radius:6px; color:#fff;"></div>
             </div>
 
         </div>
@@ -493,6 +488,105 @@ $root = $root ?? '';
 
     <!-- Template JS — must load last -->
     <script src="<?= $root ?>assets/js/cleenhearts.js"></script>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         NEWSLETTER AJAX — Footer widget + Sidebar forms
+    ═══════════════════════════════════════════════════════════════════ -->
+    <script>
+    (function () {
+
+        /**
+         * Wires a newsletter form for AJAX submission.
+         * Uses stopImmediatePropagation to prevent jquery.ajaxchimp / jquery-validate
+         * from intercepting the submit event before this handler runs.
+         *
+         * @param {string} formId      - The <form> element ID
+         * @param {string} btnId       - The submit <button> ID
+         * @param {string} responseId  - The response <div> ID
+         */
+        function wireNewsletter(formId, btnId, responseId) {
+            var form       = document.getElementById(formId);
+            var btn        = document.getElementById(btnId);
+            var responseEl = document.getElementById(responseId);
+
+            if (!form || !btn || !responseEl) return;
+
+            var iconEl    = btn.querySelector('.p873-btn-icon');
+            var spinnerEl = btn.querySelector('.p873-btn-spinner');
+
+            function setLoading(on) {
+                btn.disabled            = on;
+                if (iconEl)    iconEl.style.display    = on ? 'none'   : '';
+                if (spinnerEl) spinnerEl.style.display = on ? 'inline' : 'none';
+            }
+
+            function showMessage(success, text) {
+                responseEl.style.display    = 'block';
+                responseEl.style.background = success ? 'rgba(46,125,50,0.20)'    : 'rgba(183,28,28,0.15)';
+                responseEl.style.color      = success ? '#a5d6a7'                 : '#ffcdd2';
+                responseEl.style.border     = success ? '1px solid rgba(46,125,50,0.40)' : '1px solid rgba(183,28,28,0.40)';
+                responseEl.textContent      = text;
+            }
+
+            // Capture phase (true) fires BEFORE jquery listeners — blocks ajaxchimp/validate
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                e.stopImmediatePropagation(); // prevent ajaxchimp & jquery-validate from also handling
+
+                var emailInput = form.querySelector('input[type="email"]');
+                var emailVal   = emailInput ? emailInput.value.trim() : '';
+
+                // Client-side validation — button is never disabled on these early returns
+                if (!emailVal) {
+                    showMessage(false, 'Please enter your email address.');
+                    return;
+                }
+
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+                    showMessage(false, 'Please enter a valid email address.');
+                    return;
+                }
+
+                setLoading(true);
+                responseEl.style.display = 'none';
+
+                var formData = new FormData(form);
+
+                fetch('<?= $root ?>mail-handler.php', {
+                    method: 'POST',
+                    body:   formData
+                })
+                .then(function (res) {
+                    return res.json();
+                })
+                .then(function (data) {
+                    showMessage(data.success, data.message);
+                    if (data.success) form.reset();
+                })
+                .catch(function () {
+                    showMessage(false, 'Could not connect. Please try again or email us at info@psalm873charitiesinc.org.');
+                })
+                .finally(function () {
+                    setLoading(false);
+                });
+
+            }, true); // <-- capture phase: runs before jQuery's bubble-phase listeners
+
+        }
+
+        // Wait for DOM to be fully ready before wiring
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function () {
+                wireNewsletter('footerNewsletterForm',  'footerNewsletterBtn',  'footerNewsletterResponse');
+                wireNewsletter('sidebarNewsletterForm', 'sidebarNewsletterBtn', 'sidebarNewsletterResponse');
+            });
+        } else {
+            wireNewsletter('footerNewsletterForm',  'footerNewsletterBtn',  'footerNewsletterResponse');
+            wireNewsletter('sidebarNewsletterForm', 'sidebarNewsletterBtn', 'sidebarNewsletterResponse');
+        }
+
+    })();
+    </script>
 
 </body>
 </html>

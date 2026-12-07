@@ -47,7 +47,7 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                 <div class="row gutter-y-50">
                     <div class="col-lg-6 wow fadeInLeft" data-wow-duration="1500ms">
                         <div class="about-four__image">
-                            <img src="assets/images/about/about-4-1.png" alt="Psalm 873 impact work">
+                            <img width="541" height="640" style="max-width:100%;height:auto" src="assets/images/about/impact-work.jpg" alt="Psalm 873 impact work">
                             <div class="about-four__experience">
                                 <h3 class="about-four__experience__year">10K+</h3>
                                 <p class="about-four__experience__text">Lives<br>Transformed</p>
@@ -70,7 +70,7 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                             </div>
 
                             <p class="about-four__text">
-                                At Psalm 873 Charities Inc., we believe that glorious things are not just spoken — 
+                                At Psalm 873 Charities Inc., we believe that glorious things are not just spoken
                                 they are lived. Our impact is measured not only in numbers but in transformed lives, 
                                 strengthened families, and empowered communities.
                             </p>
@@ -78,7 +78,7 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                             <p class="about-four__text">
                                 Through our seven integrated programmes, we have witnessed the power of faith in action 
                                 to restore dignity, ignite hope, and create lasting change. These stories represent 
-                                real people, real struggles, and real victories — all rooted in the truth that God 
+                                real people, real struggles, and real victories all rooted in the truth that God 
                                 has already declared glorious things over them.
                             </p>
 
@@ -86,7 +86,7 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                                 <div class="volunteer-profile__inner">
                                     <img src="assets/images/resources/volunteer-profile-1-1.jpg" alt="Impact Director" class="volunteer-profile__image">
                                     <div>
-                                        <h4 class="volunteer-profile__name">Dr. Elizabeth Adebayo</h4>
+                                        <h4 class="volunteer-profile__name">Gbenga Cogi </h4>
                                         <p class="volunteer-profile__designation">Executive Director</p>
                                     </div>
                                 </div>
@@ -189,7 +189,7 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                         </div>
                         <div class="col-lg-6 wow fadeInRight" data-wow-duration="1500ms">
                             <div class="service-three__image">
-                                <img src="assets/images/services/service-3-1.png" alt="Impact areas">
+                                <img width="571" height="196" style="max-width:100%;height:auto" src="assets/images/services/service-impact-areas.jpg" alt="Impact areas">
                             </div>
                         </div>
                     </div>
@@ -203,12 +203,12 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                             </div>
                             <div class="service-three__content">
-                                <h3 class="service-three__title"><a href="<?= $root ?>impact-category.php?cat=leadership">Leadership Development</a></h3>
+                                <h3 class="service-three__title"><a href="<?= $root ?>programs-leadership.php">Leadership Development</a></h3>
                                 <p class="service-three__text">
                                     Raising leaders of character who serve with integrity, vision and compassion 
                                     — transforming families, workplaces and communities.
                                 </p>
-                                <a href="<?= $root ?>impact-category.php?cat=leadership" class="cleenhearts-btn-two">View Impact <?= $svg_arrow ?></a>
+                                <a href="<?= $root ?>programs-leadership.php" class="cleenhearts-btn-two">View Impact <?= $svg_arrow ?></a>
                             </div>
                         </div>
                     </div>
@@ -220,12 +220,12 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="4" r="2"/><path d="M12 8v6"/><path d="M8 10l-2 4"/><path d="M16 10l2 4"/><path d="M10 14l-1.5 5"/><path d="M14 14l1.5 5"/></svg>
                             </div>
                             <div class="service-three__content">
-                                <h3 class="service-three__title"><a href="<?= $root ?>impact-category.php?cat=empowerment">Empowerment</a></h3>
+                                <h3 class="service-three__title"><a href="<?= $root ?>programs-empowerment.php">Empowerment</a></h3>
                                 <p class="service-three__text">
                                     Restoring dignity and self-worth to individuals who have faced systemic 
                                     disadvantage — equipping them with tools and renewed identity.
                                 </p>
-                                <a href="<?= $root ?>impact-category.php?cat=empowerment" class="cleenhearts-btn-two">View Impact <?= $svg_arrow ?></a>
+                                <a href="<?= $root ?>programs-empowerment.php" class="cleenhearts-btn-two">View Impact <?= $svg_arrow ?></a>
                             </div>
                         </div>
                     </div>
@@ -237,12 +237,12 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="12"/><path d="M2 12h20"/></svg>
                             </div>
                             <div class="service-three__content">
-                                <h3 class="service-three__title"><a href="<?= $root ?>impact-category.php?cat=career">Career & Livelihood</a></h3>
+                                <h3 class="service-three__title"><a href="<?= $root ?>programs-career.php">Career & Livelihood</a></h3>
                                 <p class="service-three__text">
                                     Creating sustainable livelihoods through vocational training, career guidance 
                                     and employment support — building economic independence.
                                 </p>
-                                <a href="<?= $root ?>impact-category.php?cat=career" class="cleenhearts-btn-two">View Impact <?= $svg_arrow ?></a>
+                                <a href="<?= $root ?>programs-career.php" class="cleenhearts-btn-two">View Impact <?= $svg_arrow ?></a>
                             </div>
                         </div>
                     </div>
@@ -254,12 +254,12 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                             </div>
                             <div class="service-three__content">
-                                <h3 class="service-three__title"><a href="<?= $root ?>impact-category.php?cat=mentorship">Mentorship</a></h3>
+                                <h3 class="service-three__title"><a href="<?= $root ?>programs-mentorship.php">Mentorship</a></h3>
                                 <p class="service-three__text">
                                     Connecting emerging leaders with experienced guides who speak into their lives, 
                                     model integrity and walk with them through growth.
                                 </p>
-                                <a href="<?= $root ?>impact-category.php?cat=mentorship" class="cleenhearts-btn-two">View Impact <?= $svg_arrow ?></a>
+                                <a href="<?= $root ?>programs-mentorship.php" class="cleenhearts-btn-two">View Impact <?= $svg_arrow ?></a>
                             </div>
                         </div>
                     </div>
@@ -271,12 +271,12 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
                             </div>
                             <div class="service-three__content">
-                                <h3 class="service-three__title"><a href="<?= $root ?>impact-category.php?cat=sponsorship">Sponsorship</a></h3>
+                                <h3 class="service-three__title"><a href="<?= $root ?>programs-sponsorship.php">Sponsorship</a></h3>
                                 <p class="service-three__text">
                                     Mobilising resources to fund education, training and development — 
                                     making transformation accessible to all regardless of means.
                                 </p>
-                                <a href="<?= $root ?>impact-category.php?cat=sponsorship" class="cleenhearts-btn-two">View Impact <?= $svg_arrow ?></a>
+                                <a href="<?= $root ?>programs-sponsorship.php" class="cleenhearts-btn-two">View Impact <?= $svg_arrow ?></a>
                             </div>
                         </div>
                     </div>
@@ -288,12 +288,12 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
                             </div>
                             <div class="service-three__content">
-                                <h3 class="service-three__title"><a href="<?= $root ?>impact-category.php?cat=relief">Relief & Humanitarian Aid</a></h3>
+                                <h3 class="service-three__title"><a href="<?= $root ?>programs-relief.php">Relief & Humanitarian Aid</a></h3>
                                 <p class="service-three__text">
                                     Delivering tangible aid to individuals and families in crisis — 
                                     expressing love and honour through practical care.
                                 </p>
-                                <a href="<?= $root ?>impact-category.php?cat=relief" class="cleenhearts-btn-two">View Impact <?= $svg_arrow ?></a>
+                                <a href="<?= $root ?>programs-relief.php" class="cleenhearts-btn-two">View Impact <?= $svg_arrow ?></a>
                             </div>
                         </div>
                     </div>
@@ -305,12 +305,12 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="12" y1="6" x2="12" y2="16"/><path d="M8 10h8"/></svg>
                             </div>
                             <div class="service-three__content">
-                                <h3 class="service-three__title"><a href="<?= $root ?>impact-category.php?cat=discipleship">Discipleship</a></h3>
+                                <h3 class="service-three__title"><a href="<?= $root ?>programs-discipleship.php">Discipleship</a></h3>
                                 <p class="service-three__text">
                                     Faith formation and spiritual mentoring — nurturing the whole person 
                                     (spirit, soul and body) for the glory of God.
                                 </p>
-                                <a href="<?= $root ?>impact-category.php?cat=discipleship" class="cleenhearts-btn-two">View Impact <?= $svg_arrow ?></a>
+                                <a href="<?= $root ?>programs-discipleship.php" class="cleenhearts-btn-two">View Impact <?= $svg_arrow ?></a>
                             </div>
                         </div>
                     </div>
@@ -353,17 +353,17 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                     <div class="item">
                         <div class="blog-card-five">
                             <div class="blog-card-five__image">
-                                <img src="assets/images/donations/donation-4-1.png" alt="Leadership transformation story">
-                                <a href="<?= $root ?>impact-single.php?id=1" class="blog-card-five__image__link"><span class="sr-only">Read story</span></a>
+                                <img width="371" height="238" style="max-width:100%;height:auto" src="assets/images/donations/leadership-story.png" alt="Leadership transformation story">
+                                <a href="<?= $root ?>programs-leadership.php" class="blog-card-five__image__link"><span class="sr-only">Read story</span></a>
                             </div>
                             <div class="blog-card-five__content">
                                 <ul class="blog-card-five__meta list-unstyled">
                                     <li><a href="#">Leadership</a></li>
                                     <li><a href="#">Transformation</a></li>
                                 </ul>
-                                <h3 class="blog-card-five__title"><a href="<?= $root ?>impact-single.php?id=1">From Unemployed to Community Leader</a></h3>
+                                <h3 class="blog-card-five__title"><a href="<?= $root ?>programs-leadership.php">From Unemployed to Community Leader</a></h3>
                                 <div class="blog-card-five__inner">
-                                    <a href="<?= $root ?>impact-single.php?id=1" class="blog-card-five__btn" aria-label="Read more"><span class="icon-duble-arrow"></span></a>
+                                    <a href="<?= $root ?>programs-leadership.php" class="blog-card-five__btn" aria-label="Read more"><span class="icon-duble-arrow"></span></a>
                                     <div class="blog-card-five__date">
                                         <span class="blog-card-five__date__day">15</span>
                                         <span class="blog-card-five__date__month">Mar</span>
@@ -377,17 +377,17 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                     <div class="item">
                         <div class="blog-card-five">
                             <div class="blog-card-five__image">
-                                <img src="assets/images/donations/donation-4-2.png" alt="Mentorship success story">
-                                <a href="<?= $root ?>impact-single.php?id=2" class="blog-card-five__image__link"><span class="sr-only">Read story</span></a>
+                                <img width="371" height="238" style="max-width:100%;height:auto" src="assets/images/donations/mentorship-story.png" alt="Mentorship success story">
+                                <a href="<?= $root ?>programs-mentorship.php" class="blog-card-five__image__link"><span class="sr-only">Read story</span></a>
                             </div>
                             <div class="blog-card-five__content">
                                 <ul class="blog-card-five__meta list-unstyled">
                                     <li><a href="#">Mentorship</a></li>
                                     <li><a href="#">Youth</a></li>
                                 </ul>
-                                <h3 class="blog-card-five__title"><a href="<?= $root ?>impact-single.php?id=2">Mentorship Changed My Life Direction</a></h3>
+                                <h3 class="blog-card-five__title"><a href="<?= $root ?>programs-mentorship.php">Mentorship Changed My Life Direction</a></h3>
                                 <div class="blog-card-five__inner">
-                                    <a href="<?= $root ?>impact-single.php?id=2" class="blog-card-five__btn" aria-label="Read more"><span class="icon-duble-arrow"></span></a>
+                                    <a href="<?= $root ?>programs-mentorship.php" class="blog-card-five__btn" aria-label="Read more"><span class="icon-duble-arrow"></span></a>
                                     <div class="blog-card-five__date">
                                         <span class="blog-card-five__date__day">02</span>
                                         <span class="blog-card-five__date__month">Apr</span>
@@ -401,17 +401,17 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                     <div class="item">
                         <div class="blog-card-five">
                             <div class="blog-card-five__image">
-                                <img src="assets/images/donations/donation-4-3.png" alt="Relief aid impact">
-                                <a href="<?= $root ?>impact-single.php?id=3" class="blog-card-five__image__link"><span class="sr-only">Read story</span></a>
+                                <img width="371" height="238" style="max-width:100%;height:auto" src="assets/images/donations/donation-relief-supplies.jpg" alt="Relief aid impact">
+                                <a href="<?= $root ?>programs-relief.php" class="blog-card-five__image__link"><span class="sr-only">Read story</span></a>
                             </div>
                             <div class="blog-card-five__content">
                                 <ul class="blog-card-five__meta list-unstyled">
                                     <li><a href="#">Relief</a></li>
                                     <li><a href="#">Community</a></li>
                                 </ul>
-                                <h3 class="blog-card-five__title"><a href="<?= $root ?>impact-single.php?id=3">Relief Drive Restored Hope to 500 Families</a></h3>
+                                <h3 class="blog-card-five__title"><a href="<?= $root ?>programs-relief.php">Relief Drive Restored Hope to 500 Families</a></h3>
                                 <div class="blog-card-five__inner">
-                                    <a href="<?= $root ?>impact-single.php?id=3" class="blog-card-five__btn" aria-label="Read more"><span class="icon-duble-arrow"></span></a>
+                                    <a href="<?= $root ?>programs-relief.php" class="blog-card-five__btn" aria-label="Read more"><span class="icon-duble-arrow"></span></a>
                                     <div class="blog-card-five__date">
                                         <span class="blog-card-five__date__day">07</span>
                                         <span class="blog-card-five__date__month">Apr</span>

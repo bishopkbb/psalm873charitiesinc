@@ -47,7 +47,7 @@ include 'includes/header.php';
                     </div>
                     <div class="col-lg-6 wow fadeInRight" data-wow-duration="1500ms">
                         <div class="about-four__image">
-                            <img src="assets/images/about/about-4-1.png" alt="Volunteers serving">
+                            <img width="541" height="640" style="max-width:100%;height:auto" src="assets/images/about/volunteers-serving.jpg" alt="Volunteers serving">
                         </div>
                     </div>
                 </div>
@@ -162,14 +162,15 @@ include 'includes/header.php';
                 </div>
             </div>
             <div class="col-lg-12">
-                <button type="submit" class="cleenhearts-btn-two" style="width: 100%; text-align: center; padding: 16px;" id="submitBtn">
-                    Submit Application
+                <button type="submit" class="cleenhearts-btn-two" style="width: 100%; text-align: center; padding: 16px;" id="volunteerSubmitBtn">
+                    <span class="btn-text">Submit Application</span>
+                    <span class="btn-spinner" style="display:none;">Sending…</span>
                 </button>
             </div>
-            
+
             <!-- Success/Error Message Container -->
             <div class="col-lg-12">
-                <div id="formResponse" style="margin-top: 15px; display: none; padding: 12px; border-radius: 8px; text-align: center;"></div>
+                <div id="volunteerFormResponse" style="margin-top: 15px; display: none; padding: 14px 18px; border-radius: 8px; font-size: 15px; font-weight: 500; text-align: center;"></div>
             </div>
         </div>
     </div>
@@ -199,5 +200,66 @@ include 'includes/header.php';
                 </div>
             </div>
         </section>
+
+        <!-- AJAX FORM HANDLER -->
+        <script>
+        (function () {
+            const form       = document.getElementById('volunteerForm');
+            const submitBtn  = document.getElementById('volunteerSubmitBtn');
+            const responseEl = document.getElementById('volunteerFormResponse');
+
+            if (!form) return;
+
+            // Remove action so jquery.ajaxchimp has no URL to bind to.
+            form.removeAttribute('action');
+
+            // Guard flag — prevents double submission from jQuery plugin interference.
+            let isSubmitting = false;
+
+            // Capture phase fires before jQuery bubble-phase listeners,
+            // blocking jquery-validate / ajaxchimp from intercepting.
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+
+                if (isSubmitting) return;
+                isSubmitting = true;
+
+                submitBtn.disabled = true;
+                submitBtn.querySelector('.btn-text').style.display   = 'none';
+                submitBtn.querySelector('.btn-spinner').style.display = 'inline';
+                responseEl.style.display = 'none';
+
+                try {
+                    const res  = await fetch('mail-handler.php', {
+                        method: 'POST',
+                        body:   new FormData(form)
+                    });
+                    const data = await res.json();
+
+                    responseEl.style.display    = 'block';
+                    responseEl.style.background = data.success ? '#e6f4ea' : '#fdecea';
+                    responseEl.style.color      = data.success ? '#1e6e39' : '#b71c1c';
+                    responseEl.style.border     = data.success ? '1px solid #a8d5b5' : '1px solid #f4b8b8';
+                    responseEl.textContent      = data.message;
+
+                    if (data.success) form.reset();
+
+                } catch (err) {
+                    responseEl.style.display    = 'block';
+                    responseEl.style.background = '#fdecea';
+                    responseEl.style.color      = '#b71c1c';
+                    responseEl.style.border     = '1px solid #f4b8b8';
+                    responseEl.textContent      = 'A network error occurred. Please try again.';
+                } finally {
+                    isSubmitting = false;
+                    submitBtn.disabled = false;
+                    submitBtn.querySelector('.btn-text').style.display   = 'inline';
+                    submitBtn.querySelector('.btn-spinner').style.display = 'none';
+                }
+            }, true); // capture phase
+        })();
+        </script>
 
 <?php include 'includes/footer.php'; ?>

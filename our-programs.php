@@ -76,7 +76,7 @@ $svg_heart = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width=
                         </div>
                         <div class="col-lg-6 wow fadeInRight" data-wow-duration="1500ms">
                             <div class="service-three__image">
-                                <img src="assets/images/services/service-3-1.png"
+                                <img width="571" height="196" style="max-width:100%;height:auto" src="assets/images/services/service-programs.jpg"
                                      alt="Psalm 873 programme in action">
                             </div>
                         </div>
@@ -395,10 +395,10 @@ $svg_heart = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width=
                     <div class="col-lg-6 wow fadeInLeft" data-wow-duration="1500ms">
                         <div class="faq-two__image">
                             <div class="faq-two__image__inner">
-                                <img src="assets/images/faq/faq-2-1.png" alt="Joining a programme">
+                                <img width="273" height="498" style="max-width:100%;height:auto" src="assets/images/faq/faq-join.jpg" alt="Joining a programme">
                             </div>
                             <div class="faq-two__image__inner">
-                                <img src="assets/images/faq/faq-2-2.png" alt="Programme orientation">
+                                <img width="273" height="498" style="max-width:100%;height:auto" src="assets/images/faq/faq-orientation.jpg" alt="Programme orientation">
                             </div>
                             <div class="faq-two__image__border"></div>
                         </div>

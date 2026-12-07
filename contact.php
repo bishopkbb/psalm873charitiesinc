@@ -4,9 +4,8 @@
  * Psalm 873 Charities Inc.
  *
  * @author  Senior Frontend Developer
- * @version 1.0
+ * @version 2.0 — AJAX form submission via mail-handler.php
  */
-
 
 $pageTitle       = 'Contact Us';
 $pageDescription = 'Get in touch with Psalm 873 Charities Inc. — Reach our team for programme inquiries, partnership opportunities, volunteer applications, or general support.';
@@ -81,7 +80,7 @@ include 'includes/header.php';
                                 </div>
                                 <div class="contact-information__phone__text">
                                     <span>Email Us</span>
-                                    <h5><a href="mailto:info@psalm873charities.org">info@psalm873charities.org</a></h5>
+                                    <h5><a href="mailto:info@psalm873charitiesinc.org">info@psalm873charitiesinc.org</a></h5>
                                 </div>
                             </div>
                         </div>
@@ -90,10 +89,9 @@ include 'includes/header.php';
                         <div style="margin-top: 35px;">
                             <h4 class="sec-title__title" style="font-size: 20px; margin-bottom: 15px;">Follow Our Work</h4>
                             <div class="social-link-two">
-                                <a href="https://facebook.com/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                                <a href="https://twitter.com/" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                                <a href="https://linkedin.com/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                                <a href="https://youtube.com/" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                                <a href="https://www.facebook.com/share/197Jb1spKN/?mibextid=wwXIfr" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="https://www.tiktok.com/@psalm873charities?_r=1&amp;_t=ZS-9A0DL438AmS" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                                <a href="https://www.instagram.com/psalm873charities?stkn=MTJ5Y2R5YTcxZjZlMA==" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                             </div>
                         </div>
                     </div>
@@ -104,70 +102,71 @@ include 'includes/header.php';
                             <div class="contact-one__form__bg" style="background-image: url(assets/images/shapes/contact-form-bg-1-1.png);"></div>
                             <div class="contact-one__form__inner">
                                 <h3 class="contact-one__title">Send us a message</h3>
-                               <form action="mail-handler.php" method="post" class="contact-one__form__contact-form form-one" id="contactForm" novalidate>
-    <!-- Security & Identification Fields -->
-    <input type="hidden" name="form_type" value="Contact Page">
-    <input type="hidden" name="csrf_token" value="<?php echo $_SESSION['csrf_token'] ?? bin2hex(random_bytes(32)); ?>">
-    
-    <div class="row">
-        <!-- Name Field -->
-        <div class="col-md-6">
-            <div class="form-one__control">
-                <input type="text" name="name" placeholder="Your Name *" required class="form-one__control__input" autocomplete="name">
-            </div>
-        </div>
-        
-        <!-- Email Field -->
-        <div class="col-md-6">
-            <div class="form-one__control">
-                <input type="email" name="email" placeholder="Email Address *" required class="form-one__control__input" autocomplete="email">
-            </div>
-        </div>
-        
-        <!-- Phone Field -->
-        <div class="col-md-6">
-            <div class="form-one__control">
-                <input type="tel" name="phone" placeholder="Phone Number" class="form-one__control__input" autocomplete="tel">
-            </div>
-        </div>
-        
-        <!-- Programme Dropdown -->
-        <div class="col-md-6">
-            <div class="form-one__control">
-                <select name="programme" class="form-one__control__input" style="cursor: pointer;" required>
-                    <option value="">Select a Programme *</option>
-                    <option value="leadership">Leadership & Development</option>
-                    <option value="empowerment">Empowerment</option>
-                    <option value="career">Career</option>
-                    <option value="mentorship">Mentorship</option>
-                    <option value="sponsorship">Sponsorship</option>
-                    <option value="relief">Relief Material</option>
-                    <option value="discipleship">Discipleship</option>
-                    <option value="other">Other / General Inquiry</option>
-                </select>
-            </div>
-        </div>
-        
-        <!-- Message Field -->
-        <div class="col-lg-12">
-            <div class="form-one__control form-one__control__message">
-                <textarea name="message" placeholder="Your Message *" required class="form-one__control__input" rows="5"></textarea>
-            </div>
-        </div>
-        
-        <!-- Submit Button -->
-        <div class="col-lg-12">
-            <button type="submit" class="cleenhearts-btn-two" style="width: 100%; text-align: center; padding: 16px;" id="submitBtn">
-                Send Message
-            </button>
-        </div>
-        
-        <!-- Response Message Container -->
-        <div class="col-lg-12">
-            <div id="formResponse" style="margin-top: 15px; display: none; padding: 12px; border-radius: 8px;"></div>
-        </div>
-    </div>
-</form>
+                                <form action="mail-handler.php" method="post" class="contact-one__form__contact-form form-one" id="contactForm" novalidate>
+                                    <!-- Security & Identification Fields -->
+                                    <input type="hidden" name="form_type" value="Contact Page">
+                                    <input type="hidden" name="csrf_token" value="<?php echo $_SESSION['csrf_token'] ?? bin2hex(random_bytes(32)); ?>">
+                                    
+                                    <div class="row">
+                                        <!-- Name Field -->
+                                        <div class="col-md-6">
+                                            <div class="form-one__control">
+                                                <input type="text" name="name" placeholder="Your Name *" required class="form-one__control__input" autocomplete="name">
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Email Field -->
+                                        <div class="col-md-6">
+                                            <div class="form-one__control">
+                                                <input type="email" name="email" placeholder="Email Address *" required class="form-one__control__input" autocomplete="email">
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Phone Field -->
+                                        <div class="col-md-6">
+                                            <div class="form-one__control">
+                                                <input type="tel" name="phone" placeholder="Phone Number" class="form-one__control__input" autocomplete="tel">
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Programme Dropdown -->
+                                        <div class="col-md-6">
+                                            <div class="form-one__control">
+                                                <select name="programme" class="form-one__control__input" style="cursor: pointer;" required>
+                                                    <option value="">Select a Programme *</option>
+                                                    <option value="leadership">Leadership & Development</option>
+                                                    <option value="empowerment">Empowerment</option>
+                                                    <option value="career">Career</option>
+                                                    <option value="mentorship">Mentorship</option>
+                                                    <option value="sponsorship">Sponsorship</option>
+                                                    <option value="relief">Relief Material</option>
+                                                    <option value="discipleship">Discipleship</option>
+                                                    <option value="other">Other / General Inquiry</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Message Field -->
+                                        <div class="col-lg-12">
+                                            <div class="form-one__control form-one__control__message">
+                                                <textarea name="message" placeholder="Your Message *" required class="form-one__control__input" rows="5"></textarea>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Submit Button -->
+                                        <div class="col-lg-12">
+                                            <button type="submit" class="cleenhearts-btn-two" style="width: 100%; text-align: center; padding: 16px;" id="contactSubmitBtn">
+                                                <span class="btn-text">Send Message</span>
+                                                <span class="btn-spinner" style="display:none;">Sending…</span>
+                                            </button>
+                                        </div>
+                                        
+                                        <!-- Response Message Container -->
+                                        <div class="col-lg-12">
+                                            <div id="contactFormResponse" style="margin-top: 15px; display: none; padding: 14px 18px; border-radius: 8px; font-size: 15px; font-weight: 500;"></div>
+                                        </div>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -199,23 +198,56 @@ include 'includes/header.php';
 
 
         <!-- ████████████████████████████████████████████████████████
-             OPTIONAL: Form Success Script (Client-side validation hook)
+             AJAX FORM HANDLER
         █████████████████████████████████████████████████████████████ -->
         <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const form = document.getElementById('contactForm');
-            if (form) {
-                form.addEventListener('submit', function(e) {
-                    // Replace this with your actual backend form handler
-                    // e.preventDefault();
-                    // const formData = new FormData(form);
-                    // fetch('process-contact.php', { method: 'POST', body: formData })
-                    //   .then(response => response.json())
-                    //   .then(data => { /* handle success */ })
-                    //   .catch(error => { /* handle error */ });
-                });
-            }
-        });
+        (function () {
+            const form       = document.getElementById('contactForm');
+            const submitBtn  = document.getElementById('contactSubmitBtn');
+            const responseEl = document.getElementById('contactFormResponse');
+
+            if (!form) return;
+
+            // Capture phase (true) fires before jQuery bubble-phase listeners,
+            // preventing jquery-validate / ajaxchimp from intercepting the event.
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+
+                // Toggle button state
+                submitBtn.disabled = true;
+                submitBtn.querySelector('.btn-text').style.display   = 'none';
+                submitBtn.querySelector('.btn-spinner').style.display = 'inline';
+                responseEl.style.display = 'none';
+
+                try {
+                    const res  = await fetch('mail-handler.php', {
+                        method: 'POST',
+                        body:   new FormData(form)
+                    });
+                    const data = await res.json();
+
+                    responseEl.style.display    = 'block';
+                    responseEl.style.background = data.success ? '#e6f4ea' : '#fdecea';
+                    responseEl.style.color      = data.success ? '#1e6e39' : '#b71c1c';
+                    responseEl.style.border     = data.success ? '1px solid #a8d5b5' : '1px solid #f4b8b8';
+                    responseEl.textContent      = data.message;
+
+                    if (data.success) form.reset();
+
+                } catch (err) {
+                    responseEl.style.display    = 'block';
+                    responseEl.style.background = '#fdecea';
+                    responseEl.style.color      = '#b71c1c';
+                    responseEl.style.border     = '1px solid #f4b8b8';
+                    responseEl.textContent      = 'A network error occurred. Please try again.';
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.querySelector('.btn-text').style.display   = 'inline';
+                    submitBtn.querySelector('.btn-spinner').style.display = 'none';
+                }
+            }, true); // capture phase
+        })();
         </script>
 
 <?php include 'includes/footer.php'; ?>

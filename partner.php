@@ -2,6 +2,8 @@
 /**
  * partner.php — Partner With Us Page
  * Psalm 873 Charities Inc.
+ *
+ * @version 2.0 — AJAX form submission via mail-handler.php
  */
 
 $pageTitle       = 'Partner With Us';
@@ -44,7 +46,7 @@ include 'includes/header.php';
                     </div>
                     <div class="col-lg-6 wow fadeInRight" data-wow-duration="1500ms">
                         <div class="about-four__image">
-                            <img src="assets/images/about/about-4-1.png" alt="Organizational partnerships">
+                            <img width="541" height="640" style="max-width:100%;height:auto" src="assets/images/about/partner-orgs.jpg" alt="Organizational partnerships">
                         </div>
                     </div>
                 </div>
@@ -104,22 +106,24 @@ include 'includes/header.php';
                             <h6 class="sec-title__tagline sec-title--center">Let Us Connect</h6>
                             <h3 class="sec-title__title">Partnership Inquiry</h3>
                         </div>
-                        <form action="#" method="post" class="contact-one__form">
+
+                        <form action="mail-handler.php" method="post" class="contact-one__form" id="partnerForm" novalidate>
+                            <input type="hidden" name="form_type" value="Partnership Inquiry">
                             <div class="contact-one__form__inner">
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-one__control">
-                                            <input type="text" name="org_name" placeholder="Organization Name" required class="form-one__control__input">
+                                            <input type="text" name="org_name" placeholder="Organization Name *" required class="form-one__control__input">
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-one__control">
-                                            <input type="text" name="contact_name" placeholder="Contact Person" required class="form-one__control__input">
+                                            <input type="text" name="contact_name" placeholder="Contact Person *" required class="form-one__control__input">
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-one__control">
-                                            <input type="email" name="email" placeholder="Email Address" required class="form-one__control__input">
+                                            <input type="email" name="email" placeholder="Email Address *" required class="form-one__control__input">
                                         </div>
                                     </div>
                                     <div class="col-md-6">
@@ -150,9 +154,13 @@ include 'includes/header.php';
                                         </div>
                                     </div>
                                     <div class="col-lg-12">
-                                        <button type="submit" class="cleenhearts-btn-two" style="width: 100%; text-align: center; padding: 16px;">
-                                            Submit Inquiry
+                                        <button type="submit" class="cleenhearts-btn-two" style="width: 100%; text-align: center; padding: 16px;" id="partnerSubmitBtn">
+                                            <span class="btn-text">Submit Inquiry</span>
+                                            <span class="btn-spinner" style="display:none;">Sending…</span>
                                         </button>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div id="partnerFormResponse" style="margin-top: 15px; display: none; padding: 14px 18px; border-radius: 8px; font-size: 15px; font-weight: 500;"></div>
                                     </div>
                                 </div>
                             </div>
@@ -182,5 +190,66 @@ include 'includes/header.php';
                 </div>
             </div>
         </section>
+
+        <!-- AJAX FORM HANDLER -->
+        <script>
+        (function () {
+            const form       = document.getElementById('partnerForm');
+            const submitBtn  = document.getElementById('partnerSubmitBtn');
+            const responseEl = document.getElementById('partnerFormResponse');
+
+            if (!form) return;
+
+            // Remove the action attribute so jQuery/ajaxchimp have no fallback
+            // URL to POST to — eliminates the second submission entirely.
+            form.removeAttribute('action');
+
+            // Guard flag — ensures only one fetch fires per click no matter
+            // how many listeners (ajaxchimp, jquery-validate, etc.) trigger.
+            let isSubmitting = false;
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+
+                if (isSubmitting) return; // hard block on double-fire
+                isSubmitting = true;
+
+                submitBtn.disabled = true;
+                submitBtn.querySelector('.btn-text').style.display   = 'none';
+                submitBtn.querySelector('.btn-spinner').style.display = 'inline';
+                responseEl.style.display = 'none';
+
+                try {
+                    const res  = await fetch('mail-handler.php', {
+                        method: 'POST',
+                        body:   new FormData(form)
+                    });
+                    const data = await res.json();
+
+                    responseEl.style.display    = 'block';
+                    responseEl.style.background = data.success ? '#e6f4ea' : '#fdecea';
+                    responseEl.style.color      = data.success ? '#1e6e39' : '#b71c1c';
+                    responseEl.style.border     = data.success ? '1px solid #a8d5b5' : '1px solid #f4b8b8';
+                    responseEl.textContent      = data.message;
+
+                    if (data.success) form.reset();
+
+                } catch (err) {
+                    responseEl.style.display    = 'block';
+                    responseEl.style.background = '#fdecea';
+                    responseEl.style.color      = '#b71c1c';
+                    responseEl.style.border     = '1px solid #f4b8b8';
+                    responseEl.textContent      = 'A network error occurred. Please try again.';
+                } finally {
+                    isSubmitting = false;
+                    submitBtn.disabled = false;
+                    submitBtn.querySelector('.btn-text').style.display   = 'inline';
+                    submitBtn.querySelector('.btn-spinner').style.display = 'none';
+                }
+            }, true); // capture phase — fires before jquery-validate / ajaxchimp
+        })();
+        </script>
 
 <?php include 'includes/footer.php'; ?>

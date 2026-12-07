@@ -55,7 +55,7 @@ include 'includes/header.php';
         <!-- ████████████████████████████████████████████████████████
              MODERN GALLERY FILTER + GRID
         █████████████████████████████████████████████████████████████ -->
-        <section class="gallery-one section-space-top" aria-label="Photo gallery">
+        <section class="gallery-one section-space-top" aria-label="Photo gallery" style="padding-bottom: 60px;">
             <div class="container">
                 
                 <!-- Filter Buttons — Modern pill style with smooth transitions -->
@@ -73,90 +73,12 @@ include 'includes/header.php';
                 <!-- Gallery Grid — Modern masonry-style with hover effects -->
                 <div class="row gutter-y-30" id="gallery-grid">
                     
-                    <!-- Item 1: Impact -->
-                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item impact" data-wow-duration="1500ms" data-wow-delay="0ms">
-                        <div class="gallery-one__card">
-                            <img src="assets/images/main-slider/main-slider-4-1.png" alt="Community empowerment workshop">
-                            <div class="gallery-one__card__hover">
-                                <a href="assets/images/gallery/gallery-1-1.jpg" class="img-popup">
-                                    <span class="gallery-one__card__icon"></span>
-                                    <span class="sr-only">View larger</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Item 2: Events -->
-                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item events" data-wow-duration="1500ms" data-wow-delay="100ms">
-                        <div class="gallery-one__card">
-                            <img src="assets/images/main-slider/main-slider-4-2.png" alt="Annual charity gala">
-                            <div class="gallery-one__card__hover">
-                                <a href="assets/images/gallery/gallery-1-2.jpg" class="img-popup">
-                                    <span class="gallery-one__card__icon"></span>
-                                    <span class="sr-only">View larger</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Item 3: Community -->
-                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item community" data-wow-duration="1500ms" data-wow-delay="200ms">
-                        <div class="gallery-one__card">
-                            <img src="assets/images/main-slider/main-slider-4-3.png" alt="Local community gathering">
-                            <div class="gallery-one__card__hover">
-                                <a href="assets/images/gallery/gallery-1-3.jpg" class="img-popup">
-                                    <span class="gallery-one__card__icon"></span>
-                                    <span class="sr-only">View larger</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Item 4: Volunteers -->
-                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item volunteers" data-wow-duration="1500ms" data-wow-delay="0ms">
-                        <div class="gallery-one__card">
-                            <img src="assets/images/about/about-4-1.png" alt="Volunteer team in action">
-                            <div class="gallery-one__card__hover">
-                                <a href="assets/images/gallery/gallery-1-4.jpg" class="img-popup">
-                                    <span class="gallery-one__card__icon"></span>
-                                    <span class="sr-only">View larger</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Item 5: Programmes 
-                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item programmes" data-wow-duration="1500ms" data-wow-delay="100ms">
-                        <div class="gallery-one__card">
-                            <img src="assets/images/about/about-4-2.png" alt="Leadership training session">
-                            <div class="gallery-one__card__hover">
-                                <a href="assets/images/gallery/gallery-1-5.jpg" class="img-popup">
-                                    <span class="gallery-one__card__icon"></span>
-                                    <span class="sr-only">View larger</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Item 6: Impact 
-                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item impact" data-wow-duration="1500ms" data-wow-delay="200ms">
-                        <div class="gallery-one__card">
-                            <img src="assets/images/gallery/gallery-1-6.jpg" alt="Youth mentorship programme">
-                            <div class="gallery-one__card__hover">
-                                <a href="assets/images/gallery/gallery-1-6.jpg" class="img-popup">
-                                    <span class="gallery-one__card__icon"></span>
-                                    <span class="sr-only">View larger</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Item 7: Events 
+                    <!-- Item 1: events -->
                     <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item events" data-wow-duration="1500ms" data-wow-delay="0ms">
                         <div class="gallery-one__card">
-                            <img src="assets/images/gallery/gallery-1-7.jpg" alt="Fundraising concert">
+                            <img src="assets/images/gallery/gallery-01-thumb.jpg" alt="Bible Quiz organisers and judges at the table" width="600" height="450" style="height:auto">
                             <div class="gallery-one__card__hover">
-                                <a href="assets/images/gallery/gallery-1-7.jpg" class="img-popup">
+                                <a href="assets/images/gallery/gallery-01.jpg" class="img-popup">
                                     <span class="gallery-one__card__icon"></span>
                                     <span class="sr-only">View larger</span>
                                 </a>
@@ -164,12 +86,12 @@ include 'includes/header.php';
                         </div>
                     </div>
 
-                    <!-- Item 8: Community 
-                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item community" data-wow-duration="1500ms" data-wow-delay="100ms">
+                    <!-- Item 8: community volunteers -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item community volunteers" data-wow-duration="1500ms" data-wow-delay="100ms">
                         <div class="gallery-one__card">
-                            <img src="assets/images/gallery/gallery-1-8.jpg" alt="Neighborhood outreach">
+                            <img src="assets/images/gallery/gallery-08-thumb.jpg" alt="Children and volunteers gathered together" width="600" height="450" style="height:auto">
                             <div class="gallery-one__card__hover">
-                                <a href="assets/images/gallery/gallery-1-8.jpg" class="img-popup">
+                                <a href="assets/images/gallery/gallery-08.jpg" class="img-popup">
                                     <span class="gallery-one__card__icon"></span>
                                     <span class="sr-only">View larger</span>
                                 </a>
@@ -177,12 +99,12 @@ include 'includes/header.php';
                         </div>
                     </div>
 
-                    <!-- Item 9: Volunteers 
+                    <!-- Item 13: volunteers -->
                     <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item volunteers" data-wow-duration="1500ms" data-wow-delay="200ms">
                         <div class="gallery-one__card">
-                            <img src="assets/images/gallery/gallery-1-9.jpg" alt="Volunteer appreciation day">
+                            <img src="assets/images/gallery/gallery-13-thumb.jpg" alt="Psalm 873 Charities volunteers on outreach" width="600" height="450" style="height:auto">
                             <div class="gallery-one__card__hover">
-                                <a href="assets/images/gallery/gallery-1-9.jpg" class="img-popup">
+                                <a href="assets/images/gallery/gallery-13.jpg" class="img-popup">
                                     <span class="gallery-one__card__icon"></span>
                                     <span class="sr-only">View larger</span>
                                 </a>
@@ -190,14 +112,346 @@ include 'includes/header.php';
                         </div>
                     </div>
 
-                </div> -->
+                    <!-- Item 22: volunteers community -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item volunteers community" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-22-thumb.jpg" alt="Psalm 873 Charities team outside the Children Home signboard" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-22.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
 
-                <!-- Load More Button — Modern animated style -->
-                <div style="text-align: center; margin-top: 60px;">
-                    <button class="cleenhearts-btn-two" id="load-more-btn" style="padding: 15px 40px; font-size: 15px;">
-                        Load More
-                    </button>
+                    <!-- Item 11: programmes -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item programmes" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-11-thumb.jpg" alt="Teaching session in a classroom" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-11.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 14: impact -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item impact" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-14-thumb.jpg" alt="A warm moment of gratitude during outreach" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-14.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 23: volunteers -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item volunteers" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-23-thumb.jpg" alt="A smiling Psalm 873 volunteer in front of the community photo wall" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-23.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: events -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item events" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-02-thumb.jpg" alt="Host addressing the stage at the Bible Quiz" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-02.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 21: community impact -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item community impact" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-21-thumb.jpg" alt="A joyful high-five with a child during outreach" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-21.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 9: community impact -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item community impact" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-09-thumb.jpg" alt="Community gathering and celebration with children" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-09.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 24: community -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item community" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-24-thumb.jpg" alt="A little boy smiling with folded hands" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-24.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 15: volunteers -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item volunteers" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-15-thumb.jpg" alt="Psalm 873 Charities team visiting a school" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-15.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 12: programmes impact -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item programmes impact" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-12-thumb.jpg" alt="Supplies and gift bags prepared for distribution" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-12.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 25: community impact -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item community impact" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-25-thumb.jpg" alt="Celebrating together during an outreach visit" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-25.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 19: programmes impact -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item programmes impact" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-19-thumb.jpg" alt="Food distribution to families" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-19.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: events -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item events" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-03-thumb.jpg" alt="Bible Quiz judges and organisers in session" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-03.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 10: community volunteers -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item community volunteers" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-10-thumb.jpg" alt="Volunteers sharing gifts with children" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-10.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 26: volunteers -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item volunteers" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-26-thumb.jpg" alt="A Psalm 873 volunteer capturing the moment during outreach" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-26.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 17: volunteers -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item volunteers" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-17-thumb.jpg" alt="Psalm 873 Charities team with community members" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-17.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 6: programmes -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item programmes" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-06-thumb.jpg" alt="Team meeting with community partners" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-06.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 27: community -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item community" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-27-thumb.jpg" alt="A child excited at the outreach event" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-27.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 16: community -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item community" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-16-thumb.jpg" alt="Greeting the community on a school visit" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-16.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4: events -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item events" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-04-thumb.jpg" alt="Presenting a $200 prize cheque to a Bible Quiz winner" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-04.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 18: community impact -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item community impact" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-18-thumb.jpg" alt="Children and families at an outreach event" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-18.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 28: programmes impact -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item programmes impact" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-28-thumb.jpg" alt="Volunteers handing over Psalm 873 gift bags" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-28.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 7: programmes -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item programmes" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-07-thumb.jpg" alt="Discussion with community partners" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-07.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 5: events -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item events" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-05-thumb.jpg" alt="Presenting a $350 prize cheque to a Bible Quiz winner" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-05.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 29: programmes community -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item programmes community" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-29-thumb.jpg" alt="Visiting Ronk New Age School" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-29.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 20: events -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item events" data-wow-duration="1500ms" data-wow-delay="100ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-20-thumb.jpg" alt="Bible Quiz participants on stage with Psalm 873 gift bags" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-20.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
+
 
             </div>
         </section>
@@ -255,43 +509,23 @@ include 'includes/header.php';
             // ─── Gallery Filtering ─────────────────────────────────
             const filterButtons = document.querySelectorAll('#gallery-filter li');
             const galleryItems = document.querySelectorAll('.gallery-item');
-            
+
             filterButtons.forEach(button => {
                 button.addEventListener('click', function() {
-                    // Update active state
                     filterButtons.forEach(btn => btn.classList.remove('active'));
                     this.classList.add('active');
-                    
+
                     const filterValue = this.getAttribute('data-filter');
-                    
-                    // Filter items with smooth animation
+                    const cls = filterValue.replace('.', '');
+
                     galleryItems.forEach(item => {
-                        if (filterValue === '*' || item.classList.contains(filterValue.replace('.', ''))) {
-                            item.style.display = 'block';
-                            setTimeout(() => {
-                                item.style.opacity = '1';
-                                item.style.transform = 'scale(1)';
-                            }, 100);
-                        } else {
-                            item.style.opacity = '0';
-                            item.style.transform = 'scale(0.8)';
-                            setTimeout(() => {
-                                item.style.display = 'none';
-                            }, 300);
-                        }
+                        const show = filterValue === '*' || item.classList.contains(cls);
+                        item.style.display = show ? '' : 'none';
                     });
+
                 });
             });
 
-            // ─── Masonry Layout ───────────────────────────────────
-            const grid = document.getElementById('gallery-grid');
-const msnry = new Masonry(grid, {
-    itemSelector: '.gallery-item',
-    percentPosition: true,
-    transitionDuration: '0.3s'
-});
-
-            
             // ─── Lightbox Modal ────────────────────────────────────
             const modal = document.getElementById('galleryModal');
             const modalImage = document.getElementById('modalImage');

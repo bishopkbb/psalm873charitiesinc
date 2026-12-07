@@ -54,7 +54,7 @@ include 'includes/header.php';
                     </div>
                     <div class="col-lg-6 wow fadeInRight" data-wow-duration="1500ms">
                         <div class="about-four__image">
-                            <img src="assets/images/about/about-4-1.png" alt="Leaders developing together">
+                            <img width="541" height="640" style="max-width:100%;height:auto" src="assets/images/programs/leadership-team.jpg" alt="Leaders developing together">
                         </div>
                     </div>
                 </div>
@@ -221,7 +221,7 @@ include 'includes/header.php';
                 <div style="text-align: center; margin-top: 50px;">
                     <a href="<?= $root ?>contact.php?programme=leadership" class="cleenhearts-btn-two">Apply Now</a>
                     <p style="margin-top: 15px; font-size: 14px; color: var(--cleenhearts-text);">
-                        Questions? <a href="mailto:info@psalm873charities.org" style="color: var(--cleenhearts-purple);">We're here to help.</a>
+                        Questions? <a href="mailto:info@psalm873charitiesinc.org" style="color: var(--cleenhearts-purple);">We're here to help.</a>
                     </p>
                 </div>
             </div>

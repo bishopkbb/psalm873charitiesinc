@@ -12,6 +12,7 @@ $pageDescription = 'Browse upcoming events at Psalm 873 Charities Inc. by date. 
 $root            = '';
 
 include 'includes/header.php';
+include __DIR__ . '/includes/events-data.php';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CALENDAR LOGIC
@@ -22,6 +23,21 @@ $currentYear  = isset($_GET['year']) ? (int)$_GET['year'] : date('Y');
 // Validate month/year to prevent invalid URLs
 if ($currentMonth < 1 || $currentMonth > 12) $currentMonth = date('n');
 if ($currentYear < 2000 || $currentYear > 2100) $currentYear = date('Y');
+
+// With no month chosen, open on the month that has an event (next upcoming one, otherwise the latest)
+if (!isset($_GET['month']) && !isset($_GET['year'])) {
+    $inMonth = false; $nextUp = null; $latest = null;
+    foreach ($P873_EVENTS as $ev) {
+        $t = strtotime($ev['date']);
+        if ((int)date('n', $t) === (int)$currentMonth && (int)date('Y', $t) === (int)$currentYear) $inMonth = true;
+        if (p873_event_is_upcoming($ev) && ($nextUp === null || $t < $nextUp)) $nextUp = $t;
+        if ($latest === null || $t > $latest) $latest = $t;
+    }
+    if (!$inMonth) {
+        $pick = $nextUp !== null ? $nextUp : $latest;
+        if ($pick !== null) { $currentMonth = (int)date('n', $pick); $currentYear = (int)date('Y', $pick); }
+    }
+}
 
 $firstDayOfMonth = mktime(0, 0, 0, $currentMonth, 1, $currentYear);
 $daysInMonth     = date('t', $firstDayOfMonth);
@@ -38,13 +54,22 @@ $prevUrl = $root . 'events-list.php?month=' . $prevMonth . '&year=' . $prevYear;
 $nextUrl = $root . 'events-list.php?month=' . $nextMonth . '&year=' . $nextYear;
 $todayUrl = $root . 'events-list.php';
 
-// Mock events data (replace with database query in production)
-$events = [
-    5  => ['title' => 'Leadership Development Workshop', 'time' => '10:00 AM', 'link' => $root . 'event-details.php?id=1'],
-    12 => ['title' => 'Community Relief Drive', 'time' => '9:00 AM', 'link' => $root . 'event-details.php?id=2'],
-    18 => ['title' => 'Mentorship Launch Night', 'time' => '6:00 PM', 'link' => $root . 'event-details.php?id=3'],
-    25 => ['title' => 'Discipleship Retreat', 'time' => '8:00 AM', 'link' => $root . 'event-details.php?id=4']
-];
+// Real events for the month being shown (data lives in includes/events-data.php)
+$events = [];
+foreach ($P873_EVENTS as $evId => $ev) {
+    $t = strtotime($ev['date']);
+    if ((int)date('n', $t) === (int)$currentMonth && (int)date('Y', $t) === (int)$currentYear) {
+        $events[(int)date('j', $t)] = [
+            'title'    => $ev['title'],
+            'time'     => $ev['time'],
+            'link'     => $root . 'event-details.php?id=' . $evId,
+            'image'    => $ev['image'],
+            'summary'  => $ev['summary'],
+            'location' => $ev['location'],
+        ];
+    }
+}
+ksort($events);
 
 $isToday = (date('n') == $currentMonth && date('Y') == $currentYear);
 $todayDate = date('j');
@@ -133,7 +158,7 @@ $todayDate = date('j');
                         <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="<?= ($day * 50) ?>ms">
                             <div class="event-card-four">
                                 <a href="<?= $event['link'] ?>" class="event-card-four__image">
-                                    <img src="assets/images/events/event-<?= $day ?>.jpg" alt="<?= $event['title'] ?>">
+                                    <img src="<?= htmlspecialchars($event['image']) ?>" alt="<?= $event['title'] ?>">
                                     <div class="event-card-four__date">
                                         <span><?= $day ?></span>
                                         <span><?= substr($monthName, 0, 3) ?></span>
@@ -143,15 +168,17 @@ $todayDate = date('j');
                                     <div class="event-card-four__show">
                                         <div class="event-card-four__time">
                                             <span class="event-card-four__time__icon icon-clock"></span>
-                                            <?= $event['time'] ?>
+                                            <?= date('j F Y', mktime(0, 0, 0, $currentMonth, $day, $currentYear)) ?><?= $event['time'] !== '' ? ' &middot; ' . htmlspecialchars($event['time']) : '' ?>
                                         </div>
                                         <h3 class="event-card-four__title">
                                             <a href="<?= $event['link'] ?>"><?= $event['title'] ?></a>
                                         </h3>
-                                        <p class="event-card-four__text"><?= $formattedDate ?> — Join us for a transformative gathering.</p>
-                                        <div class="event-card-four__meta list-unstyled">
-                                            <li><span class="icon-location"></span> Aurora Community Center</li>
-                                        </div>
+                                        <p class="event-card-four__text"><?= htmlspecialchars($event['summary']) ?></p>
+                                        <?php if ($event['location'] !== ''): ?>
+<div class="event-card-four__meta list-unstyled">
+<li><span class="icon-location"></span> <?= htmlspecialchars($event['location']) ?></li>
+</div>
+<?php endif; ?>
                                     </div>
                                     <div class="event-card-four__hover">
                                         <h3 class="event-card-four__title"><a href="<?= $event['link'] ?>"><?= $event['title'] ?></a></h3>

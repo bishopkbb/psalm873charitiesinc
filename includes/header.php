@@ -141,32 +141,27 @@ $root            = $root            ?? '';
                         </li>
                         <li class="topbar-one__info__item">
                             <span class="topbar-one__info__icon icon-envelope"></span>
-                            <a href="mailto:info@psalm873charities.org">info@psalm873charities.org</a>
+                            <a href="mailto:info@psalm873charitiesinc.org">info@psalm873charitiesinc.org</a>
                         </li>
                     </ul><!-- /.topbar-one__info -->
 
                     <!-- Social media links -->
                     <div class="topbar-one__right">
                         <div class="social-link topbar-one__social">
-                            <a href="https://facebook.com/"
+                            <a href="https://www.facebook.com/share/197Jb1spKN/?mibextid=wwXIfr"
                                aria-label="Follow Psalm 873 Charities on Facebook">
                                 <i class="fab fa-facebook-f" aria-hidden="true"></i>
                                 <span class="sr-only">Facebook</span>
                             </a>
-                            <a href="https://twitter.com/"
-                               aria-label="Follow Psalm 873 Charities on Twitter">
-                                <i class="fab fa-twitter" aria-hidden="true"></i>
-                                <span class="sr-only">Twitter</span>
+                            <a href="https://www.tiktok.com/@psalm873charities?_r=1&amp;_t=ZS-9A0DL438AmS"
+                               aria-label="Follow Psalm 873 Charities on TikTok">
+                                <i class="fab fa-tiktok" aria-hidden="true"></i>
+                                <span class="sr-only">TikTok</span>
                             </a>
-                            <a href="https://linkedin.com/"
-                               aria-label="Connect with Psalm 873 Charities on LinkedIn">
-                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                                <span class="sr-only">LinkedIn</span>
-                            </a>
-                            <a href="https://youtube.com/"
-                               aria-label="Psalm 873 Charities on YouTube">
-                                <i class="fab fa-youtube" aria-hidden="true"></i>
-                                <span class="sr-only">YouTube</span>
+                            <a href="https://www.instagram.com/psalm873charities?stkn=MTJ5Y2R5YTcxZjZlMA=="
+                               aria-label="Follow Psalm 873 Charities on Instagram">
+                                <i class="fab fa-instagram" aria-hidden="true"></i>
+                                <span class="sr-only">Instagram</span>
                             </a>
                         </div><!-- /.topbar-one__social -->
                     </div><!-- /.topbar-one__right -->
@@ -285,7 +280,7 @@ $root            = $root            ?? '';
                                 <li class="dropdown">
                                     <a href="<?= $root ?>events-grid.php">Events</a>
                                     <ul>
-                                        <li><a href="<?= $root ?>event-details.php">Upcoming Events</a></li>
+                                        <li><a href="<?= $root ?>event-details.php?id=3">Orphanage Outreach</a></li>
                                         <li><a href="<?= $root ?>events-list.php">Events Calendar</a></li>
                                     </ul>
                                 </li>

@@ -46,7 +46,7 @@ include 'includes/header.php';
                     </div>
                     <div class="col-lg-6 wow fadeInRight" data-wow-duration="1500ms">
                         <div class="about-four__image">
-                            <img src="assets/images/about/about-4-1.png" alt="Mentor and mentee in conversation">
+                            <img width="541" height="640" style="max-width:100%;height:auto" src="assets/images/programs/mentorship-team.jpg" alt="Mentor and mentee in conversation">
                         </div>
                     </div>
                 </div>
