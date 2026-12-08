@@ -137,9 +137,9 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
                         </div>
                     </div>
                     <div class="item">
-                        <div class="main-slider-four__image">
+                        <div class="main-slider-four__image main-slider-four__image--panel">
                             <picture style="display:block">
-                                <source media="(max-width: 991px)" srcset="assets/images/main-slider/main-slider-panel-mobile.jpg">
+                                <source media="(max-width: 991px)" srcset="assets/images/main-slider/main-slider-panel-mobile-2.jpg">
                                 <img width="1046" height="486" class="main-slider-four__image__el main-slider-four__image__el--wide" src="assets/images/main-slider/main-slider-panel.jpg"
                                      alt="Psalm 873 community gathering">
                             </picture>

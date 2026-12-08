@@ -2415,6 +2415,29 @@ body.mobile-menu-open { overflow: hidden !important; }
         max-width: 371px;
     }
 }
+/* Last slide on phones/tablets: medium square frame.
+   The full photo sits centred over a blurred, enlarged copy of itself. */
+@media (max-width: 991px) {
+    .main-slider-four__image--panel {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        background: #1a2a44;
+    }
+    .main-slider-four__image--panel::before {
+        content: "";
+        position: absolute;
+        inset: -20px;
+        background: url("../images/main-slider/main-slider-panel-mobile-2.jpg") center / cover no-repeat;
+        filter: blur(18px) brightness(0.85);
+    }
+    .main-slider-four__carousel .owl-item .main-slider-four__image--panel .main-slider-four__image__el {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+    }
+}
 .main-slider-four__carousel.owl-carousel .owl-dots { text-align: center; margin-top: 16px; }
 @media (min-width: 992px) { .main-slider-four__carousel.owl-carousel .owl-dots { display: none; } }
 
