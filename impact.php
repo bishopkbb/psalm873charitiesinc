@@ -47,7 +47,7 @@ $svg_programme = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" wi
                 <div class="row gutter-y-50">
                     <div class="col-lg-6 wow fadeInLeft" data-wow-duration="1500ms">
                         <div class="about-four__image">
-                            <img width="541" height="640" style="max-width:100%;height:auto" src="assets/images/about/impact-work.jpg" alt="Psalm 873 impact work">
+                            <img width="541" height="640" style="max-width:100%;height:auto" src="assets/images/about/impact-gathering.jpg" alt="Psalm 873 community gathered together">
                             <div class="about-four__experience">
                                 <h3 class="about-four__experience__year">10K+</h3>
                                 <p class="about-four__experience__text">Lives<br>Transformed</p>
