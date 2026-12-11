@@ -450,6 +450,32 @@ include 'includes/header.php';
                         </div>
                     </div>
 
+                    <!-- Item 30: events -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item events" data-wow-duration="1500ms" data-wow-delay="200ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-30-thumb.jpg" alt="Psalm 873 speaker addressing an audience" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-30.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 31: events -->
+                    <div class="col-lg-4 col-md-6 wow fadeInUp gallery-item events" data-wow-duration="1500ms" data-wow-delay="0ms">
+                        <div class="gallery-one__card">
+                            <img src="assets/images/gallery/gallery-31-thumb.jpg" alt="Psalm 873 speaker with a microphone on stage" width="600" height="450" style="height:auto">
+                            <div class="gallery-one__card__hover">
+                                <a href="assets/images/gallery/gallery-31.jpg" class="img-popup">
+                                    <span class="gallery-one__card__icon"></span>
+                                    <span class="sr-only">View larger</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
 
 

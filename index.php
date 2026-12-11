@@ -328,8 +328,8 @@ $svg_programmes = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w
 
                     <div class="col-lg-6 wow fadeInLeft" data-wow-duration="1500ms">
                         <div class="about-four__image">
-                            <img width="541" height="640" style="max-width:100%;height:auto" src="assets/images/about/about-leader.jpg"
-                                 alt="Psalm 873 speaker addressing an audience">
+                            <img width="541" height="640" style="max-width:100%;height:auto" src="assets/images/about/about-who-we-are.jpg"
+                                 alt="Psalm 873 Charities community work">
                             <div class="about-four__experience">
                                 <h3 class="about-four__experience__year">Psalm <br>87:3</h3>
                                 <p class="about-four__experience__text">Our <br>Foundation</p>
